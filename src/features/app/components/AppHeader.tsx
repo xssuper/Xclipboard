@@ -4,7 +4,6 @@ import {
   ArrowUpDown,
   Check,
   ChevronLeft,
-  MessageSquare,
   Pin,
   PinOff,
   Search,
@@ -31,8 +30,6 @@ interface AppHeaderProps {
   showEmojiPanel: boolean;
   setShowEmojiPanel: (val: boolean) => void;
   emojiPanelEnabled: boolean;
-  chatMode: boolean;
-  fileServerEnabled: boolean;
   isWindowPinned: boolean;
   setIsWindowPinned: (val: boolean) => void;
   clearHistory: () => void;
@@ -56,7 +53,6 @@ interface AppHeaderProps {
   clipboardSortMode: ClipboardSortMode;
   onClipboardSortModeChange: (val: ClipboardSortMode) => void;
   onBack: () => void;
-  onToggleChat: () => void;
 }
 
 const AppHeader = ({
@@ -69,8 +65,6 @@ const AppHeader = ({
   showEmojiPanel,
   setShowEmojiPanel,
   emojiPanelEnabled,
-  chatMode,
-  fileServerEnabled,
   isWindowPinned,
   setIsWindowPinned,
   clearHistory,
@@ -93,8 +87,7 @@ const AppHeader = ({
   setTypeFilter,
   clipboardSortMode,
   onClipboardSortModeChange,
-  onBack,
-  onToggleChat
+  onBack
 }: AppHeaderProps) => {
   const [sortMenuOpen, setSortMenuOpen] = useState(false);
   const sortMenuRef = useRef<HTMLDivElement | null>(null);
@@ -167,7 +160,7 @@ const AppHeader = ({
     : showTagManager && tagManagerEnabled
       ? t('tag_manager')
       : showSettings
-        ? (chatMode ? t('file_transfer') : settingsTitle)
+        ? settingsTitle
         : t('app_name');
 
   const hideWindow = (e: MouseEvent<HTMLButtonElement>) => {
@@ -258,17 +251,6 @@ const AppHeader = ({
               </button>
             </>
           )}
-          {fileServerEnabled && (
-            <button
-              className={`btn-icon header-chat-btn ${chatMode && showSettings ? 'active' : ''}`}
-              title={t('file_transfer')}
-              aria-label={t('file_transfer')}
-              onClick={onToggleChat}
-            >
-              <MessageSquare size={16} />
-            </button>
-          )}
-
           {!isMac && (
             <button
               className="btn-icon windows-close-btn"

@@ -6,7 +6,7 @@
 ---
 
 <div align="center">
-  <img src="docs/images/logo.png" alt="Xclipboard Hero Logo" width="300" />
+  <img src="docs/images/logo.png" alt="Xclipboard Hero Logo" width="180" />
 
   ### **STAY FAST. STAY SYNCED.**
 
@@ -51,7 +51,7 @@ Eight built-in themes; four of them:
 
 | Performance | Practicality | Privacy | Sync |
 | :--- | :--- | :--- | :--- |
-| **Instant Access**<br>Native listeners and Rust core ensure absolute speed. | **Power Workflows**<br>Rich text, tags, and pinning keep every entry at hand. | **Local & Private**<br>Local-first storage with smart masking for sensitive data in previews. | **Cloud Fluent**<br>Seamless WebDAV and MQTT cross-device sync. |
+| **Instant Access**<br>Native listeners and Rust core ensure absolute speed. | **Power Workflows**<br>Rich text, tags, and pinning keep every entry at hand. | **Local & Private**<br>Local-first storage with smart masking for sensitive data in previews. | **Cloud Fluent**<br>Seamless WebDAV cross-device sync. |
 
 ---
 
@@ -71,9 +71,7 @@ Eight built-in themes; four of them:
 
 ### Networking & Transport
 - **WebDAV Sync**: Your data, your cloud. Complete cross-device history.
-- **LAN File Transfer**: Seamlessly move items between devices on the same network.
-- **Verifcation Code Sync**: Instant transfer of OTP codes to your active device.
-- **MQTT Connectivity**: Optimized for real-time synchronization between devices.
+- **Encrypted Export/Import**: Password-protected backup files with a confirmation step.
 
 ### Productivity Tools
 - **External Collaboration**: Open items in external editors with auto-sync back.
@@ -89,7 +87,7 @@ Eight built-in themes; four of them:
 | :--- | :--- | :--- |
 | **macOS** | macOS 10.15+ <br>(Apple Silicon / Intel) | `.dmg` / `.app` |
 
-[**Download Xclipboard →**](https://tiez.name666.top/)
+[**Download Xclipboard →**](https://github.com/xssuper/Xclipboard/releases/latest)
 
 Beta builds are on [Releases](https://github.com/xssuper/Xclipboard/releases).
 

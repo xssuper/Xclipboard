@@ -4,7 +4,6 @@ import type { DragControls } from "framer-motion";
 import { ArrowUp, Clipboard } from "lucide-react";
 import SettingsPanel from "../../settings/components/SettingsPanel";
 import { VirtualClipboardList } from "../../clipboard/components/VirtualClipboardList";
-import FileTransferChatView from "../../file-transfer/components/FileTransferChatView";
 import TagManager from "../../tag/components/TagManager";
 import EmojiPanel from "../../emoji/components/EmojiPanel";
 import type { ClipboardEntry } from "../../../shared/types";
@@ -28,11 +27,6 @@ interface AppMainContentProps {
   showTagManager: boolean;
   tagManagerEnabled: boolean;
   showEmojiPanel: boolean;
-  chatMode: boolean;
-  localIp: string;
-  actualPort: string;
-  fileTransferAccessToken: string;
-  fileTransferLanKey: string;
   settingsPanelProps: SettingsPanelProps;
   emojiFavorites: string[];
   setEmojiFavorites: (val: string[] | ((prev: string[]) => string[])) => void;
@@ -114,11 +108,6 @@ const AppMainContent = ({
   showTagManager,
   tagManagerEnabled,
   showEmojiPanel,
-  chatMode,
-  localIp,
-  actualPort,
-  fileTransferAccessToken,
-  fileTransferLanKey,
   settingsPanelProps,
   emojiFavorites,
   setEmojiFavorites,
@@ -205,24 +194,6 @@ const AppMainContent = ({
   }
 
   if (showSettings) {
-    if (chatMode) {
-      return (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          style={{ height: "100%", overflow: "hidden" }}
-        >
-          <FileTransferChatView
-            t={t}
-            localIp={localIp}
-            actualPort={actualPort}
-            accessToken={fileTransferAccessToken}
-            lanKey={fileTransferLanKey}
-          />
-        </motion.div>
-      );
-    }
-
     return (
       <div className="settings-view">
         <SettingsPanel {...settingsPanelProps} />

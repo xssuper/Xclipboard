@@ -214,7 +214,7 @@ const SettingsFooter = ({
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
                     <button
-                        onClick={() => openUrl('https://tiez.name666.top/')}
+                        onClick={() => openUrl('https://github.com/xssuper/Xclipboard')}
                         style={{
                             fontSize: 'var(--font-size-xs)',
                             color: 'var(--accent-color)',

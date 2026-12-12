@@ -21,7 +21,6 @@ interface UseKeyboardNavigationOptions {
   showSettings: boolean;
   showTagManager: boolean;
   showEmojiPanel: boolean;
-  chatMode: boolean;
   editingTagsId: number | null;
   editingNoteId: number | null;
   arrowKeySelection: boolean;
@@ -64,7 +63,6 @@ export const useKeyboardNavigation = ({
   showSettings,
   showTagManager,
   showEmojiPanel,
-  chatMode,
   editingTagsId,
   editingNoteId,
   arrowKeySelection,
@@ -86,7 +84,6 @@ export const useKeyboardNavigation = ({
   const showSettingsRef = useRef(showSettings);
   const showTagManagerRef = useRef(showTagManager);
   const showEmojiPanelRef = useRef(showEmojiPanel);
-  const chatModeRef = useRef(chatMode);
   const editingTagsIdRef = useRef(editingTagsId);
   const editingNoteIdRef = useRef(editingNoteId);
   const arrowKeySelectionRef = useRef(arrowKeySelection);
@@ -100,7 +97,6 @@ export const useKeyboardNavigation = ({
   showSettingsRef.current = showSettings;
   showTagManagerRef.current = showTagManager;
   showEmojiPanelRef.current = showEmojiPanel;
-  chatModeRef.current = chatMode;
   editingTagsIdRef.current = editingTagsId;
   editingNoteIdRef.current = editingNoteId;
   arrowKeySelectionRef.current = arrowKeySelection;
@@ -131,7 +127,6 @@ export const useKeyboardNavigation = ({
     isListCovered({
       showSettings: showSettingsRef.current,
       showTagManager: showTagManagerRef.current,
-      chatMode: chatModeRef.current,
       showEmojiPanel: showEmojiPanelRef.current,
       editingInline: editingTagsIdRef.current !== null || editingNoteIdRef.current !== null,
       dialogOpen: hasOpenModal(),
@@ -351,7 +346,6 @@ export const useKeyboardNavigation = ({
       if (
         showSettingsRef.current ||
         showTagManagerRef.current ||
-        chatModeRef.current ||
         editingTagsIdRef.current !== null ||
         editingNoteIdRef.current !== null
       ) {

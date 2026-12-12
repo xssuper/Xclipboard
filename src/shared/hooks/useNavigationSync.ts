@@ -9,7 +9,6 @@ import { isListCovered, isOtherTextField } from "../lib/listKeys";
 interface UseNavigationSyncOptions {
   showSettings: boolean;
   showTagManager: boolean;
-  chatMode: boolean;
   showEmojiPanel: boolean;
   /** A note or tag is being edited in the list or the detail pane. */
   editingInline: boolean;
@@ -87,7 +86,6 @@ const clearRestoredActionFocus = () => {
 export const useNavigationSync = ({
   showSettings,
   showTagManager,
-  chatMode,
   showEmojiPanel,
   editingInline,
   dialogOpen,
@@ -101,7 +99,6 @@ export const useNavigationSync = ({
   const shouldDisableNavigation = isListCovered({
     showSettings,
     showTagManager,
-    chatMode,
     showEmojiPanel,
     editingInline,
     dialogOpen,

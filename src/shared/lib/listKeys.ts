@@ -6,7 +6,6 @@
 export interface ListCover {
   showSettings: boolean;
   showTagManager: boolean;
-  chatMode: boolean;
   showEmojiPanel: boolean;
   /** A tag or note editor is open on an entry. */
   editingInline: boolean;
@@ -19,7 +18,6 @@ export interface ListCover {
 export const isListCovered = (cover: ListCover): boolean =>
   cover.showSettings ||
   cover.showTagManager ||
-  cover.chatMode ||
   cover.showEmojiPanel ||
   cover.editingInline ||
   cover.dialogOpen ||

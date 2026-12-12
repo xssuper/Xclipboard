@@ -145,7 +145,6 @@ const buildQuickPasteHintsById = (
 
 const App = () => {
   useFocusCoordinator();
-  type FileTransferSourceView = "clipboard" | "settings" | "tag_manager" | "emoji_panel";
 
   const appState = useAppState();
   const {
@@ -194,8 +193,6 @@ const App = () => {
     setPersistentLimit,
     setAppSettings,
     setDefaultApps,
-    chatMode,
-    setChatMode,
     setInstalledApps,
     setDataPath,
     hotkey,
@@ -313,16 +310,6 @@ const App = () => {
     setHasMore,
     currentOffset,
     setCurrentOffset,
-    mqttEnabled,
-    setMqttEnabled,
-    setMqttServer,
-    setMqttPort,
-    setMqttUser,
-    setMqttPass,
-    setMqttTopic,
-    setMqttProtocol,
-    setMqttWsPath,
-    setMqttNotificationEnabled,
     cloudSyncEnabled,
     setCloudSyncEnabled,
     setCloudSyncAuto,
@@ -336,25 +323,6 @@ const App = () => {
     setCloudSyncWebdavPassword,
     setCloudSyncWebdavBasePath,
     setCloudSyncContentPrefs,
-    fileServerEnabled,
-    setFileServerEnabled,
-    setFileServerPort,
-    localIp,
-    setLocalIp,
-    setAvailableIps,
-    actualPort,
-    setActualPort,
-    fileTransferAccessToken,
-    setFileTransferAccessToken,
-    fileTransferLanKey,
-    setFileTransferLanKey,
-    setFileTransferPath,
-    setFileTransferAutoOpen,
-    setFileTransferAutoCopy,
-    setFileServerAutoClose,
-    fileTransferAutoOpen,
-    fileTransferAutoCopy,
-    fileServerAutoClose,
     setSoundEnabled,
     setPasteSoundEnabled,
     soundVolume,
@@ -380,8 +348,6 @@ const App = () => {
 
   const effectiveShowEmojiPanel = showEmojiPanel && emojiPanelEnabled;
   const effectiveShowTagManager = showTagManager && tagManagerEnabled;
-  const [fileTransferSourceView, setFileTransferSourceView] =
-    useState<FileTransferSourceView>("clipboard");
 
   const debouncedSearch = useDebounce(search, 200);
   const deferredSearch = useDeferredValue(search);
@@ -447,41 +413,7 @@ const App = () => {
 
   const showScrollTopVisible = showScrollTop && scrollTopButtonEnabled;
 
-  const getCurrentSourceView = useCallback((): FileTransferSourceView => {
-    if (effectiveShowTagManager) return "tag_manager";
-    if (effectiveShowEmojiPanel) return "emoji_panel";
-    if (showSettings) return "settings";
-    return "clipboard";
-  }, [effectiveShowEmojiPanel, effectiveShowTagManager, showSettings]);
-
-  const restoreViewAfterChat = useCallback(
-    (sourceView: FileTransferSourceView) => {
-      setShowTagManager(sourceView === "tag_manager");
-      setShowEmojiPanel(sourceView === "emoji_panel");
-      setShowSettings(sourceView === "settings");
-    },
-    [setShowEmojiPanel, setShowSettings, setShowTagManager]
-  );
-
-  const openFileTransfer = useCallback(() => {
-    const sourceView = getCurrentSourceView();
-    setFileTransferSourceView(sourceView);
-    setShowTagManager(false);
-    setShowEmojiPanel(false);
-    setShowSettings(true);
-    setChatMode(true);
-  }, [getCurrentSourceView, setChatMode, setShowEmojiPanel, setShowSettings, setShowTagManager]);
-
-  const closeFileTransfer = useCallback(() => {
-    setChatMode(false);
-    restoreViewAfterChat(fileTransferSourceView);
-  }, [fileTransferSourceView, restoreViewAfterChat, setChatMode]);
-
   const handleHeaderBack = useCallback(() => {
-    if (chatMode) {
-      closeFileTransfer();
-      return;
-    }
     if (effectiveShowEmojiPanel) {
       setShowEmojiPanel(false);
       return;
@@ -498,8 +430,6 @@ const App = () => {
       setShowSettings(false);
     }
   }, [
-    chatMode,
-    closeFileTransfer,
     effectiveShowEmojiPanel,
     effectiveShowTagManager,
     setShowEmojiPanel,
@@ -509,14 +439,6 @@ const App = () => {
     settingsSubpage,
     showSettings
   ]);
-
-  const handleToggleHeaderChat = useCallback(() => {
-    if (chatMode) {
-      closeFileTransfer();
-      return;
-    }
-    openFileTransfer();
-  }, [chatMode, closeFileTransfer, openFileTransfer]);
 
   const handleListScroll = useCallback((offset: number) => {
     handleSearchScroll(offset);
@@ -594,13 +516,6 @@ const App = () => {
 
   const { toasts, pushToast, confirmDialog, openConfirm, closeConfirm } = useOverlays(t);
 
-
-  const fetchEffectiveTransferPath = useCallback(() => {
-    invoke<string>("get_active_file_transfer_path")
-      .then(setFileTransferPath)
-      .catch(console.error);
-  }, [setFileTransferPath]);
-
   const { announcements, dismissAnnouncement } = useAnnouncements();
 
   const tagManagerSizeRef = useRef<{ width: number; height: number } | null>(null);
@@ -674,15 +589,6 @@ const App = () => {
     setArrowKeySelection,
     setLightModeEnabled,
     setLightModeIdleMinutes,
-    setMqttEnabled,
-    setMqttServer,
-    setMqttPort,
-    setMqttUser,
-    setMqttPass,
-    setMqttTopic,
-    setMqttProtocol,
-    setMqttWsPath,
-    setMqttNotificationEnabled,
     setCloudSyncEnabled,
     setCloudSyncAuto,
     setCloudSyncProvider,
@@ -695,10 +601,6 @@ const App = () => {
     setCloudSyncWebdavPassword,
     setCloudSyncWebdavBasePath,
     setCloudSyncContentPrefs,
-    setFileServerAutoClose,
-    setFileTransferAutoOpen,
-    setFileTransferAutoCopy,
-    setFileServerPort,
     setSequentialHotkey,
     setPlainPasteHotkey,
     setSearchHotkey,
@@ -714,7 +616,6 @@ const App = () => {
   const focusSearchBox = useCallback(() => {
     setShowSettings(false);
     setShowTagManager(false);
-    setChatMode(false);
     setShowEmojiPanel(false);
     setShowSearchBox(true);
     setSearchIsFocused(true);
@@ -728,7 +629,6 @@ const App = () => {
   }, [
     setShowSettings,
     setShowTagManager,
-    setChatMode,
     setShowEmojiPanel,
     setShowSearchBox,
     setSearchIsFocused,
@@ -768,7 +668,7 @@ const App = () => {
   useEffect(() => {
     const onFind = (event: KeyboardEvent) => {
       if (isRecording || isRecordingSequential || isRecordingPlain || isRecordingSearch) return;
-      if (showSettings || effectiveShowTagManager || chatMode || effectiveShowEmojiPanel) return;
+      if (showSettings || effectiveShowTagManager || effectiveShowEmojiPanel) return;
 
       const key = event.key.toLowerCase();
       const isFind =
@@ -790,7 +690,6 @@ const App = () => {
     isRecordingSearch,
     showSettings,
     effectiveShowTagManager,
-    chatMode,
     effectiveShowEmojiPanel,
     focusSearchBox
   ]);
@@ -808,18 +707,11 @@ const App = () => {
   }, [tagManagerEnabled, showTagManager, setShowTagManager]);
 
   useAppBootstrap({
-    fetchEffectiveTransferPath,
     setDataPath,
     setInstalledApps,
     setAutoStart,
     setElevatedAutostart,
     setDefaultApps,
-    setFileServerEnabled,
-    setActualPort,
-    setFileTransferAccessToken,
-    setFileTransferLanKey,
-    setLocalIp,
-    setAvailableIps,
     setWinClipboardDisabled
   });
 
@@ -904,11 +796,10 @@ const App = () => {
 
   // Tray menu "Settings…": the window is already open, show the settings page.
   const openSettingsFromTray = useCallback(() => {
-    setChatMode(false);
     setShowTagManager(false);
     setShowEmojiPanel(false);
     setShowSettings(true);
-  }, [setChatMode, setShowTagManager, setShowEmojiPanel, setShowSettings]);
+  }, [setShowTagManager, setShowEmojiPanel, setShowSettings]);
   useTrayMenuEvents({ t, pushToast, openSettings: openSettingsFromTray });
 
   useSettingsPanelReset({ showSettings, setCollapsedGroups, setSettingsSubpage });
@@ -971,9 +862,6 @@ const App = () => {
     saveAppSetting,
     captureFiles,
     captureRichText,
-    fileTransferAutoCopy,
-    fileServerAutoClose,
-    fileTransferAutoOpen,
     persistent,
     arrowKeySelection,
     soundVolume,
@@ -1014,7 +902,6 @@ const App = () => {
   useNavigationSync({
     showSettings,
     showTagManager: effectiveShowTagManager,
-    chatMode,
     showEmojiPanel: effectiveShowEmojiPanel,
     editingInline: editingTagsId !== null || editingNoteId !== null,
     dialogOpen: confirmDialog.show || isUpdateOpen,
@@ -1034,9 +921,8 @@ const App = () => {
       virtualListRef
     });
 
-  const { saveMqtt, saveCloudSync, clearHistory, handleResetSettings } = useAppActions({
+  const { saveCloudSync, clearHistory, handleResetSettings } = useAppActions({
     t,
-    mqttEnabled,
     cloudSyncEnabled,
     openConfirm,
     closeConfirm,
@@ -1099,7 +985,7 @@ const App = () => {
   }, [setSelectedIndex, setSelectedItemId, setIsKeyboardMode]);
   const { splitActive, detailItem, handleListMouseMove, handleListMouseLeave, focusDetailItem } = useSplitView({
     enabled: splitViewEnabled,
-    listVisible: !showSettings && !effectiveShowTagManager && !showEmojiPanel && !chatMode,
+    listVisible: !showSettings && !effectiveShowTagManager && !showEmojiPanel,
     items: navigableHistory,
     selectedItemId,
     isKeyboardMode,
@@ -1206,7 +1092,6 @@ const App = () => {
     showSettings,
     showTagManager: effectiveShowTagManager,
     showEmojiPanel: effectiveShowEmojiPanel,
-    chatMode,
     editingTagsId,
     editingNoteId,
     arrowKeySelection,
@@ -1274,12 +1159,9 @@ const App = () => {
     updateSearchHotkey,
     saveAppSetting,
     saveSetting,
-    saveMqtt,
     saveCloudSync,
-    fetchEffectiveTransferPath,
     handleResetSettings,
     toggleGroup,
-    onOpenChat: openFileTransfer,
     state: appState
   });
 
@@ -1298,8 +1180,6 @@ const App = () => {
         showEmojiPanel={effectiveShowEmojiPanel}
         setShowEmojiPanel={setShowEmojiPanel}
         emojiPanelEnabled={emojiPanelEnabled}
-        chatMode={chatMode}
-        fileServerEnabled={fileServerEnabled}
         isWindowPinned={isWindowPinned}
         setIsWindowPinned={setIsWindowPinned}
         clearHistory={clearHistory}
@@ -1327,7 +1207,6 @@ const App = () => {
         clipboardSortMode={clipboardSortMode}
         onClipboardSortModeChange={updateClipboardSortMode}
         onBack={handleHeaderBack}
-        onToggleChat={handleToggleHeaderChat}
       />
 
       <AnnouncementSystem
@@ -1338,7 +1217,7 @@ const App = () => {
 
       <main
         ref={mainRef}
-        className={`main-content${chatMode ? " file-transfer-mode" : ""}${effectiveShowTagManager ? " tag-manager-mode" : ""}${showSettings ? " settings-mode" : ""}${splitActive ? " is-split" : ""}`}
+        className={`main-content${effectiveShowTagManager ? " tag-manager-mode" : ""}${showSettings ? " settings-mode" : ""}${splitActive ? " is-split" : ""}`}
         style={{
           padding: effectiveShowTagManager ? "0" : undefined,
           ...(splitRatio != null
@@ -1361,11 +1240,6 @@ const App = () => {
             showTagManager={effectiveShowTagManager}
             tagManagerEnabled={tagManagerEnabled}
             showEmojiPanel={effectiveShowEmojiPanel}
-            chatMode={chatMode}
-            localIp={localIp}
-            actualPort={actualPort}
-            fileTransferAccessToken={fileTransferAccessToken}
-            fileTransferLanKey={fileTransferLanKey}
             settingsPanelProps={settingsPanelProps}
             emojiFavorites={emojiFavorites}
             setEmojiFavorites={setEmojiFavorites}

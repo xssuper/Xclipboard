@@ -605,12 +605,7 @@ fn is_setting_sync_eligible(key: &str) -> bool {
             | "cloud_sync_webdav_last_snapshot_pull_at"
             | "cloud_sync_webdav_last_head_rebuild_at"
             | "cloud_sync_settings_applied_at"
-            // Bound to this machine: its own MQTT session, local paths/ports.
-            | "mqtt_client_id"
-            | "mqtt_last_retained_sha256"
-            | "file_server_enabled"
-            | "file_server_port"
-            | "file_transfer_path"
+            // Bound to this machine: local paths/ports.
             | "app.last_edge_dock"
             // Startup differs per platform: on by default on Windows, off on macOS.
             | "app.silent_start"
@@ -4098,13 +4093,6 @@ async fn sync_once_webdav(
     if sync_head_dirty {
         sync_head.updated_at = now_ms();
         upload_webdav_sync_head(&client, cfg, &paths.head_path, &sync_head).await?;
-        // Announce only after peers can read the committed head and its resources.
-        // MQTT is best effort; a failure must not turn a successful upload into an error.
-        if let Some(scope) = crate::services::sync_notifications::webdav_scope(
-            &cfg.webdav_url, &cfg.webdav_username, &cfg.webdav_base_path,
-        ) {
-            crate::services::mqtt_sub::publish_webdav_changed(&scope, &cfg.device_id);
-        }
     }
 
     if received_items > 0 {
@@ -4423,23 +4411,6 @@ pub fn request_cloud_sync(app: AppHandle) {
     sync_wake_signal().notify_one();
 }
 
-pub fn notification_identity(app: &AppHandle) -> Option<(String, String)> {
-    let cfg = get_config(app)?;
-    if !cfg.enabled
-        || !cfg.auto_sync
-        || cfg.provider != CloudSyncProvider::WebDav
-        || !cloud_sync_target_ready(&cfg)
-    {
-        return None;
-    }
-    let scope = crate::services::sync_notifications::webdav_scope(
-        &cfg.webdav_url,
-        &cfg.webdav_username,
-        &cfg.webdav_base_path,
-    )?;
-    Some((scope, cfg.device_id))
-}
-
 pub fn stop_cloud_sync_client(app: AppHandle) {
     CLOUD_SYNC_CANCEL_REQUESTED.store(true, Ordering::Relaxed);
     sync_wake_signal().notify_one();
@@ -4684,7 +4655,7 @@ mod tests {
     }
     #[test]
     fn sensitive_settings_and_tags_stay_local() {
-        for key in ["mqtt_password", "mqtt_username", "ai_profiles", "cloud_sync_api_key", "cloud_sync_webdav_password"] {
+        for key in ["ai_profiles", "cloud_sync_api_key", "cloud_sync_webdav_password"] {
             assert!(!super::is_setting_sync_eligible(key));
         }
         for tag in ["sensitive", "密码", "password", "PASSWORD"] {

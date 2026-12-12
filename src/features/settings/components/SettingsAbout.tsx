@@ -46,7 +46,7 @@ const SettingsAbout = ({ t, appVersion, releaseChannel, portable, updateButton, 
         <section className="settings-about-resources" aria-labelledby="settings-about-links-title">
             <h3 id="settings-about-links-title">{t("about_links")}</h3>
             <div className="settings-about-links">
-                <button type="button" className="settings-about-link" onClick={() => void openUrl("https://tiez.name666.top/")}>
+                <button type="button" className="settings-about-link" onClick={() => void openUrl("https://github.com/xssuper/Xclipboard")}>
                     <Globe size={18} aria-hidden="true" />
                     <span className="settings-about-link-text">
                         <strong>{t("official_website")}</strong>

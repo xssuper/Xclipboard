@@ -12,11 +12,9 @@ import {
     Database,
     Info,
     ListFilter,
-    MessageSquareText,
     Palette,
     Settings2,
     ShieldCheck,
-    Wifi,
     type LucideIcon
 } from "lucide-react";
 import type { Locale } from "../../../shared/types";
@@ -31,12 +29,10 @@ import GeneralSettingsGroup from "./groups/GeneralSettingsGroup";
 import ClipboardSettingsGroup from "./groups/ClipboardSettingsGroup";
 import AdvancedSettingsGroup from "./groups/AdvancedSettingsGroup";
 import AppearanceSettingsGroup from "./groups/AppearanceSettingsGroup";
-import SyncSettingsGroup from "./groups/SyncSettingsGroup";
 import CloudSyncSettingsGroup, { type CloudSyncStatusPayload } from "./groups/CloudSyncSettingsGroup";
 import { useE2eKey } from "../hooks/useE2eKey";
 import DefaultAppsSettingsGroup from "./groups/DefaultAppsSettingsGroup";
 import DataSettingsGroup from "./groups/DataSettingsGroup";
-import FileTransferSettingsGroup from "./groups/FileTransferSettingsGroup";
 import { useUnreadableSecrets } from "../useUnreadableSecrets";
 import SettingsFooter from "./SettingsFooter";
 import { LabelWithHint, SettingsHintProvider } from "./SettingsHint";
@@ -153,15 +149,6 @@ interface SettingsPanelProps {
     setSurfaceOpacity: (val: number) => void;
 
 
-    mqttEnabled: boolean;
-    mqttServer: string;
-    mqttPort: string;
-    mqttUser: string;
-    mqttPass: string;
-    mqttTopic: string;
-    mqttProtocol: string;
-    mqttWsPath: string;
-    mqttNotificationEnabled: boolean;
     cloudSyncEnabled: boolean;
     cloudSyncAuto: boolean;
     cloudSyncProvider: "http" | "webdav";
@@ -175,20 +162,6 @@ interface SettingsPanelProps {
     cloudSyncWebdavBasePath: string;
     cloudSyncContentPrefs: CloudSyncContentPrefs;
     setCloudSyncContentPrefs: (val: CloudSyncContentPrefs) => void;
-
-    fileServerEnabled: boolean;
-    fileServerPort: string;
-    localIp: string;
-    availableIps?: string[];
-    setLocalIp?: (val: string) => void;
-    actualPort: string;
-    fileTransferAccessToken: string;
-    fileTransferLanKey: string;
-    fileTransferAutoOpen: boolean;
-    showAutoCloseHint: boolean;
-    fileServerAutoClose: boolean;
-    fileTransferAutoCopy: boolean;
-    fileTransferPath: string;
 
     installedApps: InstalledAppOption[];
     appSettings: Record<string, string>;
@@ -242,16 +215,6 @@ interface SettingsPanelProps {
     checkHotkeyConflict: (newHotkey: string, mode: 'main' | 'sequential' | 'plain' | 'search') => boolean;
 
 
-    setMqttEnabled: (val: boolean) => void;
-    saveMqtt: (key: string, val: string) => void;
-    setMqttServer: (val: string) => void;
-    setMqttPort: (val: string) => void;
-    setMqttUser: (val: string) => void;
-    setMqttPass: (val: string) => void;
-    setMqttTopic: (val: string) => void;
-    setMqttProtocol: (val: string) => void;
-    setMqttWsPath: (val: string) => void;
-    setMqttNotificationEnabled: (val: boolean) => void;
     setCloudSyncEnabled: (val: boolean) => void;
     setCloudSyncAuto: (val: boolean) => void;
     setCloudSyncProvider: (val: "http" | "webdav") => void;
@@ -265,17 +228,8 @@ interface SettingsPanelProps {
     setCloudSyncWebdavBasePath: (val: string) => void;
     saveCloudSync: (key: string, val: string) => void;
 
-    setFileServerEnabled: (val: boolean) => void;
-    setFileServerPort: (val: string) => void;
-    setFileTransferAutoOpen: (val: boolean) => void;
-    setShowAutoCloseHint: (val: boolean) => void;
-    setFileServerAutoClose: (val: boolean) => void;
-    setFileTransferAutoCopy: (val: boolean) => void;
-    fetchEffectiveTransferPath: () => void;
-
     setShowAppSelector: (val: string | null) => void;
     handleResetSettings: () => void;
-    onOpenChat?: () => void;
 
     saveSetting: (key: string, val: string) => void;
 }
@@ -290,9 +244,7 @@ const SECTION_ICONS: Record<string, LucideIcon> = {
     clipboard: Clipboard,
     [ADVANCED_ENTRY]: ListFilter,
     default_apps: AppWindow,
-    sync: MessageSquareText,
     cloud_sync: Cloud,
-    file_transfer: Wifi,
     secure_transfer: ShieldCheck,
     data: Database
 };
@@ -300,7 +252,7 @@ const SECTION_ICONS: Record<string, LucideIcon> = {
 const NAV_GROUPS: { labelKey: string; ids: string[] }[] = [
     { labelKey: "settings_nav_group_basic", ids: ["general", "appearance"] },
     { labelKey: "settings_nav_group_clipboard", ids: ["clipboard", ADVANCED_ENTRY, "default_apps"] },
-    { labelKey: "settings_nav_group_sync", ids: ["sync", "cloud_sync", "file_transfer"] },
+    { labelKey: "settings_nav_group_sync", ids: ["cloud_sync"] },
     { labelKey: "settings_nav_group_data", ids: ["secure_transfer", "data"] }
 ];
 
@@ -321,9 +273,7 @@ const SettingsPanel = (props: SettingsPanelProps) => {
         customBackground, setCustomBackground,
         customBackgroundOpacity, setCustomBackgroundOpacity,
         surfaceOpacity, setSurfaceOpacity,
-        mqttEnabled, mqttServer, mqttPort, mqttUser, mqttPass, mqttTopic, mqttProtocol, mqttWsPath, mqttNotificationEnabled,
         cloudSyncEnabled, cloudSyncAuto, cloudSyncIntervalSec, cloudSyncSnapshotIntervalMin, cloudSyncWebdavUrl, cloudSyncWebdavUsername, cloudSyncWebdavPassword, cloudSyncWebdavBasePath, cloudSyncContentPrefs,
-        fileServerEnabled, fileServerPort, localIp, availableIps, setLocalIp, actualPort, fileTransferAccessToken, fileTransferLanKey, fileTransferAutoOpen, showAutoCloseHint, fileServerAutoClose, fileTransferAutoCopy, fileTransferPath,
         installedApps, appSettings, defaultApps, showAppSelector, dataPath,
 
         toggleGroup, setSettingsSubpage, setAutoStart, setElevatedAutostart, setSilentStart, setPersistent, setPersistentLimitEnabled, setPersistentLimit, setDeduplicate, setCaptureFiles, setCaptureRichText, setRichTextSnapshotPreview, setDeleteAfterPaste, setMoveToTopAfterPaste, setClickCopyOnly, setClickPasteMode, saveAppSetting,
@@ -335,12 +285,8 @@ const SettingsPanel = (props: SettingsPanelProps) => {
         setTheme, setColorMode, setLanguage, compactMode, setCompactMode, compactShowTime, setCompactShowTime, splitViewEnabled, setSplitViewEnabled, checkHotkeyConflict,
         clipboardItemFontSize, setClipboardItemFontSize, clipboardTagFontSize, setClipboardTagFontSize,
         emojiPanelEnabled, setEmojiPanelEnabled, tagManagerEnabled, setTagManagerEnabled,
-        setMqttEnabled, saveMqtt, setMqttServer, setMqttPort, setMqttUser, setMqttPass, setMqttTopic, setMqttProtocol, setMqttWsPath, setMqttNotificationEnabled,
         setCloudSyncEnabled, setCloudSyncAuto, setCloudSyncIntervalSec, setCloudSyncSnapshotIntervalMin, setCloudSyncWebdavUrl, setCloudSyncWebdavUsername, setCloudSyncWebdavPassword, setCloudSyncWebdavBasePath, setCloudSyncContentPrefs, saveCloudSync,
-        setFileServerEnabled, setFileServerPort, setFileTransferAutoOpen, setShowAutoCloseHint, setFileServerAutoClose, setFileTransferAutoCopy, fetchEffectiveTransferPath,
-        setShowAppSelector, handleResetSettings,
-        onOpenChat,
-        saveSetting
+        setShowAppSelector, handleResetSettings
     } = props;
 
     const [emailCopied, setEmailCopied] = useState(false);
@@ -349,7 +295,6 @@ const SettingsPanel = (props: SettingsPanelProps) => {
         channel: "stable",
         portable: false
     });
-    const [mqttStatus, setMqttStatus] = useState<"connected" | "disconnected" | "connecting">("disconnected");
     const [cloudSyncStatus, setCloudSyncStatus] = useState<CloudSyncStatusPayload>({
         state: "disabled",
         running: false,
@@ -381,18 +326,6 @@ const SettingsPanel = (props: SettingsPanelProps) => {
         minRest: 360
     });
 
-    const applyFileServerPort = async (portStr: string) => {
-        const port = Number(portStr);
-        if (!Number.isInteger(port) || port < 1 || port > 65535) return;
-        if (!fileServerEnabled) return;
-        try {
-            await invoke("toggle_file_server", { enabled: false });
-            await invoke("toggle_file_server", { enabled: true, port });
-        } catch (e) {
-            console.error(e);
-        }
-    };
-
     const handleCloudSyncNow = async () => {
         if (!CLOUD_SYNC_ENABLED) return;
         setCloudSyncNowRunning(true);
@@ -416,11 +349,6 @@ const SettingsPanel = (props: SettingsPanelProps) => {
             });
         getReleaseBuildInfo().then(setReleaseBuildInfo);
 
-        const unlistenMqtt = listen<string>("mqtt-status", (event) => {
-            console.log('[MQTT STATUS] Received status:', event.payload);
-            setMqttStatus(event.payload as "connected" | "disconnected" | "connecting");
-        });
-
         let unlistenCloud: Promise<() => void> | null = null;
         if (CLOUD_SYNC_ENABLED) {
             unlistenCloud = listen<CloudSyncStatusPayload>("cloud-sync-status", (event) => {
@@ -431,22 +359,7 @@ const SettingsPanel = (props: SettingsPanelProps) => {
                 .catch(console.error);
         }
 
-        Promise.all([
-            invoke<boolean>("get_mqtt_status"),
-            invoke<boolean>("get_mqtt_running")
-        ]).then(([connected, running]) => {
-            console.log('[MQTT INIT] connected:', connected, 'running:', running);
-            if (connected) {
-                setMqttStatus("connected");
-            } else if (running) {
-                setMqttStatus("connecting");
-            } else {
-                console.log('[MQTT INIT] Keeping default disconnected state');
-            }
-        }).catch(console.error);
-
         return () => {
-            unlistenMqtt.then(f => f());
             if (unlistenCloud) {
                 unlistenCloud.then(f => f());
             }
@@ -635,39 +548,6 @@ const SettingsPanel = (props: SettingsPanelProps) => {
                 />
             )
         },
-        {
-            id: "sync",
-            label: t("sync_settings"),
-            node: (
-                <SyncSettingsGroup
-                    t={t}
-                    {...groupState('sync')}
-                    LabelWithHint={LabelWithHint}
-                    mqttEnabled={mqttEnabled}
-                    mqttStatus={mqttStatus}
-                    setMqttEnabled={setMqttEnabled}
-                    saveMqtt={saveMqtt}
-                    mqttProtocol={mqttProtocol}
-                    setMqttProtocol={setMqttProtocol}
-                    mqttWsPath={mqttWsPath}
-                    setMqttWsPath={setMqttWsPath}
-                    mqttServer={mqttServer}
-                    setMqttServer={setMqttServer}
-                    mqttPort={mqttPort}
-                    setMqttPort={setMqttPort}
-                    mqttUser={mqttUser}
-                    setMqttUser={setMqttUser}
-                    mqttPass={mqttPass}
-                    setMqttPass={setMqttPass}
-                    mqttTopic={mqttTopic}
-                    setMqttTopic={setMqttTopic}
-                    mqttNotificationEnabled={mqttNotificationEnabled}
-                    setMqttNotificationEnabled={setMqttNotificationEnabled}
-                    e2eKey={e2eKey}
-                    saveE2eKey={saveE2eKey}
-                />
-            )
-        },
         ...(CLOUD_SYNC_ENABLED
             ? [{
                 id: "cloud_sync",
@@ -705,39 +585,6 @@ const SettingsPanel = (props: SettingsPanelProps) => {
                 )
             }]
             : []),
-        {
-            id: "file_transfer",
-            label: t("file_transfer"),
-            node: (
-                <FileTransferSettingsGroup
-                    t={t}
-                    {...groupState('file_transfer')}
-                    fileServerEnabled={fileServerEnabled}
-                    setFileServerEnabled={setFileServerEnabled}
-                    fileServerPort={fileServerPort}
-                    setFileServerPort={setFileServerPort}
-                    applyFileServerPort={applyFileServerPort}
-                    localIp={localIp}
-                    availableIps={availableIps}
-                    setLocalIp={setLocalIp}
-                    actualPort={actualPort}
-                    accessToken={fileTransferAccessToken}
-                    lanKey={fileTransferLanKey}
-                    fileTransferAutoOpen={fileTransferAutoOpen}
-                    setFileTransferAutoOpen={setFileTransferAutoOpen}
-                    showAutoCloseHint={showAutoCloseHint}
-                    setShowAutoCloseHint={setShowAutoCloseHint}
-                    fileServerAutoClose={fileServerAutoClose}
-                    setFileServerAutoClose={setFileServerAutoClose}
-                    fileTransferAutoCopy={fileTransferAutoCopy}
-                    setFileTransferAutoCopy={setFileTransferAutoCopy}
-                    onOpenChat={onOpenChat}
-                    fileTransferPath={fileTransferPath}
-                    saveSetting={saveSetting}
-                    fetchEffectiveTransferPath={fetchEffectiveTransferPath}
-                />
-            )
-        },
         {
             id: "default_apps",
             label: t("default_apps"),
