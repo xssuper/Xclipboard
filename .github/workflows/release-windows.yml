@@ -6,6 +6,9 @@ on:
       - 'v*'
   workflow_dispatch: # 添加这一行，启用手动触发
 
+permissions:
+  contents: write
+
 jobs:
   publish-tauri:
     permissions:
