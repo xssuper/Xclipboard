@@ -21,6 +21,16 @@
 
 ---
 
+## 关于本仓库
+
+Xclipboard 是基于 [TieZ](https://github.com/jimuzhe/tiez-clipboard) 的个人分叉版本，重新命名并按个人工作流精简定制：
+
+- **品牌改名**：产品全量 TieZ → Xclipboard（标识符、托盘、安装器、界面文案）。
+- **精简瘦身**：移除内置 AI 助手模块，让应用更轻。
+- **更新源**：自动更新指向本仓库的 [GitHub Releases](https://github.com/xssuper/Xclipboard/releases)。
+
+---
+
 <div align="center">
 
 ## 主题展示 (Theme Gallery)

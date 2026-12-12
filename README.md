@@ -19,6 +19,16 @@
 
 ---
 
+## About This Fork
+
+Xclipboard is a personal fork of [TieZ](https://github.com/jimuzhe/tiez-clipboard), rebranded and trimmed for my own workflow:
+
+- **Rebrand**: product fully renamed TieZ → Xclipboard (identifier, tray, installer, UI copy).
+- **Slimmed**: removed the built-in AI assistant module to keep the app lean.
+- **Updater**: auto-update feeds from this repository's [GitHub Releases](https://github.com/xssuper/Xclipboard/releases).
+
+---
+
 <div align="center">
 
 ## Theme Gallery
