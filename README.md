@@ -6,13 +6,13 @@
 ---
 
 <div align="center">
-  <img src="docs/images/logo.png" alt="TieZ Hero Logo" width="300" />
+  <img src="docs/images/logo.png" alt="Xclipboard Hero Logo" width="300" />
 
   ### **STAY FAST. STAY SYNCED.**
 
   | STARS | VERSION | LICENSE | PLATFORM |
   | :--- | :--- | :--- | :--- |
-  | [![Stars](https://img.shields.io/github/stars/jimuzhe/tiez-clipboard?label=STARS&style=for-the-badge&color=4CAF50)](https://github.com/jimuzhe/tiez-clipboard/stargazers) | [![Version](https://img.shields.io/github/v/release/jimuzhe/tiez-clipboard?label=VERSION&style=for-the-badge&color=2196F3)](https://github.com/jimuzhe/tiez-clipboard/releases) | [![License](https://img.shields.io/badge/LICENSE-GPL--3.0-FF9800?style=for-the-badge)](https://www.gnu.org/licenses/gpl-3.0) | [![Platform](https://img.shields.io/badge/PLATFORM-macOS-f44336?style=for-the-badge)](https://github.com/jimuzhe/tiez-clipboard/releases) |
+  | [![Stars](https://img.shields.io/github/stars/xssuper/Xclipboard?label=STARS&style=for-the-badge&color=4CAF50)](https://github.com/xssuper/Xclipboard/stargazers) | [![Version](https://img.shields.io/github/v/release/xssuper/Xclipboard?label=VERSION&style=for-the-badge&color=2196F3)](https://github.com/xssuper/Xclipboard/releases) | [![License](https://img.shields.io/badge/LICENSE-GPL--3.0-FF9800?style=for-the-badge)](https://www.gnu.org/licenses/gpl-3.0) | [![Platform](https://img.shields.io/badge/PLATFORM-macOS-f44336?style=for-the-badge)](https://github.com/xssuper/Xclipboard/releases) |
 
   [English](./README.md) | [简体中文](./README.zh-CN.md)
 </div>
@@ -37,11 +37,11 @@ Eight built-in themes; four of them:
 
 ---
 
-## Why TieZ?
+## Why Xclipboard?
 
 | Performance | Practicality | Privacy | Sync |
 | :--- | :--- | :--- | :--- |
-| **Instant Access**<br>Native listeners and Rust core ensure absolute speed. | **Power Workflows**<br>Rich text, tags, and AI-assisted actions. | **Local & Private**<br>Local-first storage with smart masking for sensitive data in previews. | **Cloud Fluent**<br>Seamless WebDAV and MQTT cross-device sync. |
+| **Instant Access**<br>Native listeners and Rust core ensure absolute speed. | **Power Workflows**<br>Rich text, tags, and pinning keep every entry at hand. | **Local & Private**<br>Local-first storage with smart masking for sensitive data in previews. | **Cloud Fluent**<br>Seamless WebDAV and MQTT cross-device sync. |
 
 ---
 
@@ -79,17 +79,17 @@ Eight built-in themes; four of them:
 | :--- | :--- | :--- |
 | **macOS** | macOS 10.15+ <br>(Apple Silicon / Intel) | `.dmg` / `.app` |
 
-[**Download TieZ →**](https://tiez.name666.top/)
+[**Download Xclipboard →**](https://tiez.name666.top/)
 
-Beta builds are on [Releases](https://github.com/jimuzhe/tiez-clipboard/releases).
+Beta builds are on [Releases](https://github.com/xssuper/Xclipboard/releases).
 
 ---
 
 ## Star History
 
 <div align="center">
-  <a href="https://star-history.com/#jimuzhe/tiez-clipboard&Date">
-    <img src="https://api.star-history.com/svg?repos=jimuzhe/tiez-clipboard&type=Date" alt="Star History Chart" width="800" />
+  <a href="https://star-history.com/#xssuper/Xclipboard&Date">
+    <img src="https://api.star-history.com/svg?repos=xssuper/Xclipboard&type=Date" alt="Star History Chart" width="800" />
   </a>
 </div>
 
@@ -97,7 +97,7 @@ Beta builds are on [Releases](https://github.com/jimuzhe/tiez-clipboard/releases
 
 ## Community & Support
 
-If TieZ makes your life easier, consider supporting the journey.
+If Xclipboard makes your life easier, consider supporting the journey.
 
 <div align="center">
   <table style="border: none;">

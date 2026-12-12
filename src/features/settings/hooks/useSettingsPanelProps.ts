@@ -242,19 +242,7 @@ export const useSettingsPanelProps = ({
     setShowAutoCloseHint,
     setFileServerAutoClose,
     setFileTransferAutoCopy,
-    setShowAppSelector,
-    aiEnabled,
-    setAiEnabled,
-    aiTargetLang,
-    setAiTargetLang,
-    aiProfiles,
-    setAiProfiles,
-    aiAssignedProfileTask,
-    setAiAssignedProfileTask,
-    aiAssignedProfileMouthpiece,
-    setAiAssignedProfileMouthpiece,
-    aiAssignedProfileTranslate,
-    setAiAssignedProfileTranslate
+    setShowAppSelector
   } = state;
 
   return {
@@ -470,18 +458,6 @@ export const useSettingsPanelProps = ({
     setShowAppSelector,
     handleResetSettings,
     onOpenChat,
-    aiEnabled,
-    setAiEnabled,
-    aiTargetLang,
-    setAiTargetLang,
-    saveSetting,
-    aiProfiles,
-    setAiProfiles,
-    aiAssignedProfileTask,
-    setAiAssignedProfileTask,
-    aiAssignedProfileMouthpiece,
-    setAiAssignedProfileMouthpiece,
-    aiAssignedProfileTranslate,
-    setAiAssignedProfileTranslate
+    saveSetting
   };
 };

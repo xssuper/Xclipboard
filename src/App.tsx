@@ -34,7 +34,6 @@ import { useNavigationSync } from "./shared/hooks/useNavigationSync";
 import { useContextMenuBlock } from "./shared/hooks/useContextMenuBlock";
 import { useSettingsPanelReset } from "./shared/hooks/useSettingsPanelReset";
 import { useTagManagerRefresh } from "./shared/hooks/useTagManagerRefresh";
-import { useAiActions } from "./shared/hooks/useAiActions";
 import { matchesHotkey } from "./shared/hooks/useHotkeyMatching";
 import { usePinnedSort } from "./shared/hooks/usePinnedSort";
 import { useFilteredHistory } from "./shared/hooks/useFilteredHistory";
@@ -177,8 +176,6 @@ const App = () => {
     setShowEmojiPanel,
     emojiFavorites,
     setEmojiFavorites,
-    aiOptionsOpenId,
-    setAiOptionsOpenId,
     editingTagsId,
     setEditingTagsId,
     editingNoteId,
@@ -362,16 +359,6 @@ const App = () => {
     setPasteSoundEnabled,
     soundVolume,
     setSoundVolume,
-    aiEnabled,
-    setAiEnabled,
-    setAiTargetLang,
-    aiProfiles,
-    setAiProfiles,
-    setAiAssignedProfileTask,
-    setAiAssignedProfileMouthpiece,
-    setAiAssignedProfileTranslate,
-    processingAiId,
-    setProcessingAiId,
     typeFilter,
     setTypeFilter
   } = appState;
@@ -720,13 +707,7 @@ const App = () => {
     setSoundEnabled,
     setPasteSoundEnabled,
     setSoundVolume,
-    setAiEnabled,
-    setAiTargetLang,
     setIsWindowPinned,
-    setAiProfiles,
-    setAiAssignedProfileTask,
-    setAiAssignedProfileMouthpiece,
-    setAiAssignedProfileTranslate,
     setSettingsLoaded
   });
 
@@ -1072,15 +1053,6 @@ const App = () => {
     [copyToClipboard, clickPasteMode]
   );
 
-  const { handleAIAction, handleAISupplement, applyAIResult, discardAIResult, copyAIText, aiDetails } = useAiActions({
-    history,
-    aiProfiles,
-    t,
-    pushToast,
-    setShowSettings,
-    setProcessingAiId,
-    setHistory
-  });
 
   /* 
   const updateItemContent = async (id: number, newContent: string) => {
@@ -1163,11 +1135,6 @@ const App = () => {
     openContent,
     togglePin,
     deleteEntry,
-    handleAIAction,
-    handleAISupplement,
-    applyAIResult,
-    discardAIResult,
-    copyAIText,
     setEditingTagsId,
     setEditingNoteId,
     setTagInput,
@@ -1281,10 +1248,6 @@ const App = () => {
     sensitiveMaskSuffixVisible,
     sensitiveMaskEmailDomain,
     quickPasteHintsById,
-    processingAiId,
-    aiEnabled,
-    aiOptionsOpenId,
-    setAiOptionsOpenId,
     copyToClipboard: copyByButton,
     selectItemByIndex,
     setRevealedIds,
@@ -1295,12 +1258,7 @@ const App = () => {
     setEditingNoteId,
     setTagInput,
     handleUpdateTags,
-    handleUpdateNote,
-    handleAIAction,
-    handleAISupplement,
-    aiDetails,
-    applyAIResult,
-    discardAIResult
+    handleUpdateNote
   });
 
   const settingsPanelProps = useSettingsPanelProps({
@@ -1455,9 +1413,6 @@ const App = () => {
               isRevealed={detailIsRevealed}
               isEditingTags={!!detailItem && editingTagsId === detailItem.id}
               isEditingNote={!!detailItem && editingNoteId === detailItem.id}
-              aiEnabled={aiEnabled}
-              isAIProcessing={!!detailItem && (aiDetails[detailItem.id]?.processing ?? processingAiId === detailItem.id)}
-              aiDetail={detailItem ? aiDetails[detailItem.id] : undefined}
               showSourceAppIcon={showSourceAppIcon}
               tagInput={tagInput}
               tagSuggestions={allTags}

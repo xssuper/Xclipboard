@@ -20,9 +20,9 @@ const SettingsAbout = ({ t, appVersion, releaseChannel, portable, updateButton, 
     <section className="settings-about" aria-label={t("settings_about")}>
         <header className="settings-about-header">
             <div className="settings-about-identity">
-                <img className="settings-about-icon" src={appLogo} alt="TieZ Logo" />
+                <img className="settings-about-icon" src={appLogo} alt="Xclipboard Logo" />
                 <div>
-                    <h2>TieZ</h2>
+                    <h2>Xclipboard</h2>
                     <p className="settings-about-slogan">{t("slogan")}</p>
                 </div>
             </div>
@@ -54,7 +54,7 @@ const SettingsAbout = ({ t, appVersion, releaseChannel, portable, updateButton, 
                     </span>
                     <ExternalLink size={14} className="settings-about-link-end" aria-hidden="true" />
                 </button>
-                <button type="button" className="settings-about-link" onClick={() => void openUrl("https://github.com/jimuzhe/tiez-clipboard")}>
+                <button type="button" className="settings-about-link" onClick={() => void openUrl("https://github.com/xssuper/Xclipboard")}>
                     <Github size={18} aria-hidden="true" />
                     <span className="settings-about-link-text">
                         <strong>GitHub</strong>

@@ -55,13 +55,6 @@
     border-color: var(--line-soft);
 }
 
-/* ---- From components/ai.css ---- */
-
-.theme-sticky-note .ai-action-btn {
-  border: 1.5px solid var(--border-dark);
-  border-radius: var(--radius-xs);
-}
-
 /* ---- From components/file-transfer.css ---- */
 
 .theme-sticky-note .wt-chat-view {

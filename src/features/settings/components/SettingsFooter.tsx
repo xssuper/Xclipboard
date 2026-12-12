@@ -195,7 +195,7 @@ const SettingsFooter = ({
                     justifyContent: 'center',
                     gap: '8px'
                 }}>
-                    <span>TieZ {appVersion ? `v${appVersion}` : "v0.2.0"}</span>
+                    <span>Xclipboard {appVersion ? `v${appVersion}` : "v1.0.0"}</span>
                     {releaseChannel === "beta" && (
                         <span className="settings-version-badge beta">Beta</span>
                     )}
@@ -232,7 +232,7 @@ const SettingsFooter = ({
                         {t('official_website')}
                     </button>
                     <button
-                        onClick={() => openUrl('https://github.com/jimuzhe/tiez-clipboard')}
+                        onClick={() => openUrl('https://github.com/xssuper/Xclipboard')}
                         style={{
                             fontSize: 'var(--font-size-xs)',
                             color: 'var(--accent-color)',

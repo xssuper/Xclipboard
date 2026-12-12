@@ -20,6 +20,8 @@ pub const LEGACY_PLAIN_PREFIX: &str = "plain:";
 /// Legacy per-value Windows DPAPI format used before the shared AES key format.
 pub const LEGACY_DPAPI_PREFIX: &str = "dpapi:";
 
+/// Legacy keychain service from the com.tiez identifier; its fallback key file
+/// must not change with the rename, or a device's key would look unreadable.
 #[cfg(all(target_os = "macos", not(debug_assertions)))]
 const KEYCHAIN_SERVICE: &str = "com.tiez.clipboard";
 #[cfg(all(target_os = "macos", not(debug_assertions)))]

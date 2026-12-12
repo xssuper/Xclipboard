@@ -5,13 +5,6 @@
 /* Component adjustments for this theme, kept ahead of the theme's own rules
    (they used to sit in the component stylesheets). */
 
-/* ---- From components/ai.css ---- */
-
-.theme-ink .ai-action-btn {
-  border: 1px solid var(--border-dark);
-  border-radius: var(--radius-2xs);
-}
-
 /* ---- From components/file-transfer.css ---- */
 
 .theme-ink .wt-chat-view {

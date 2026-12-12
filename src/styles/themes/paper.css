@@ -61,14 +61,6 @@
     border-bottom-color: var(--line-strong);
 }
 
-/* ---- From components/ai.css ---- */
-
-.theme-paper .ai-action-btn {
-  border: 1px solid var(--border-dark);
-  border-radius: var(--radius-2xs);
-  font-family: var(--font-serif, serif);
-}
-
 /* ---- From components/file-transfer.css ---- */
 
 .theme-paper .wt-chat-view {

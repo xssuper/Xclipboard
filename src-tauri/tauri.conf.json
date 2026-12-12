@@ -1,13 +1,13 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "TieZ",
+  "productName": "Xclipboard",
   "version": "1.0.0",
-  "identifier": "com.tiez",
+  "identifier": "com.xclipboard",
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEE0MDY1QzlGQkU0ODcwMjMKUldRamNFaStuMXdHcEtFWlNINnVJcVgxa2tRb0wrRlBjdzRmZ3Z1WGJxZ1V3R0w5ZmNUemtvRjMK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDZFOEEzQTYwOTBGOEIyNgpSV1FtaXc4SnBxUG9Cc1BhbGZvUTFVRkRkN1U3SzlZUHJtTEl6Q05WdjhXN2tZYXBrVDJPWmFiYwo=",
       "endpoints": [
-        "https://tiez.name666.top/api/v1/latest-version?target={{target}}&arch={{arch}}&current_version={{current_version}}&channel=stable"
+        "https://github.com/xssuper/Xclipboard/releases/latest/download/latest.json"
       ]
     }
   },
@@ -20,7 +20,7 @@
   "app": {
     "windows": [
       {
-        "title": "TieZ",
+        "title": "Xclipboard",
         "label": "main",
         "width": 352,
         "height": 380,
@@ -145,7 +145,7 @@
                   "url": "https://tiez.name666.top/**"
                 },
                 {
-                  "url": "https://github.com/jimuzhe/tie-z/**"
+                  "url": "https://github.com/xssuper/Xclipboard/**"
                 }
               ]
             },

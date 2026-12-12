@@ -630,7 +630,7 @@ pub fn render_index(theme: &str, color_mode: &str, logo_base64: &str) -> String 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
-    <title>TieZ 文件互传</title>
+    <title>Xclipboard 文件互传</title>
     <link rel="icon" href="{logo_base64}">
     <link rel="apple-touch-icon" href="{logo_base64}">
     <style>
@@ -1124,7 +1124,7 @@ pub fn render_index(theme: &str, color_mode: &str, logo_base64: &str) -> String 
         if (!lanKey) {{
             // Without the key nothing can be read or sent; never fall back to plain text.
             document.body.innerHTML = '<div style="padding:48px 24px;text-align:center;font:15px/1.6 system-ui;color:var(--text-primary)">'
-                + '连接已失效，请用电脑上 TieZ 的二维码重新扫码。</div>';
+                + '连接已失效，请用电脑上 Xclipboard 的二维码重新扫码。</div>';
             throw new Error('missing transfer key');
         }}
         const textEncoder = new TextEncoder();

@@ -49,15 +49,19 @@ for (const [source, value] of [
 }
 
 const endpoint = tauriConfig.plugins?.updater?.endpoints?.[0] || "";
-for (const placeholder of ["{{target}}", "{{arch}}", "{{current_version}}"]) {
-  if (!endpoint.includes(placeholder)) {
-    fail(`updater endpoint is missing ${placeholder}`);
+// A static endpoint (e.g. a GitHub Releases latest.json) replaces the dynamic
+// one; only the templated URL carries per-platform placeholders.
+if (endpoint.includes("{{")) {
+  for (const placeholder of ["{{target}}", "{{arch}}", "{{current_version}}"]) {
+    if (!endpoint.includes(placeholder)) {
+      fail(`updater endpoint is missing ${placeholder}`);
+    }
   }
 }
 if (!endpoint.startsWith("https://")) {
   fail("updater endpoint must use HTTPS");
 }
-if (!endpoint.includes(`channel=${channel}`)) {
+if (endpoint.includes("channel=") && !endpoint.includes(`channel=${channel}`)) {
   fail(`updater endpoint does not target the ${channel} channel`);
 }
 

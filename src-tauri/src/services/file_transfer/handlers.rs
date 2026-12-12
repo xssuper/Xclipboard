@@ -1256,7 +1256,7 @@ pub async fn prepare_batch_download(
         let name = matching
             .iter()
             .find_map(|message| message.batch_name.clone())
-            .unwrap_or_else(|| "TieZ 文件包".to_string());
+            .unwrap_or_else(|| "Xclipboard 文件包".to_string());
         let files = matching
             .iter()
             .filter_map(|message| message.file_path.as_deref())

@@ -5,22 +5,6 @@
 /* Component adjustments for this theme, kept ahead of the theme's own rules
    (they used to sit in the component stylesheets). */
 
-/* ---- From components/ai.css ---- */
-
-.theme-terminal .ai-action-btn {
-  border: 1px solid var(--term-border);
-  border-radius: 0;
-  background: var(--term-bg);
-  color: var(--term-fg);
-  font-family: var(--font-mono);
-}
-
-.theme-terminal .ai-action-btn:hover {
-  background: var(--term-prompt);
-  color: var(--term-bg);
-  border-color: var(--term-prompt);
-}
-
 /* ---- From components/file-transfer.css ---- */
 
 .theme-terminal .wt-chat-view {

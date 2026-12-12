@@ -74,7 +74,7 @@ pub async fn save_file_batch(
     }
 
     tauri::async_runtime::spawn_blocking(move || {
-        let safe_batch_name = sanitize_copy_name(&batch_name, "TieZ 文件包");
+        let safe_batch_name = sanitize_copy_name(&batch_name, "Xclipboard 文件包");
         let package_dir = unique_copy_path(&target_root, &safe_batch_name, true);
         std::fs::create_dir(&package_dir).map_err(AppError::from)?;
 

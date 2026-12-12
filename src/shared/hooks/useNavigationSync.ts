@@ -28,8 +28,8 @@ const useOtherTextFieldFocused = (searchInputRef: RefObject<HTMLInputElement | n
   useEffect(() => {
     if (!isTauriRuntime() || isMacPlatform()) return;
 
-    // A focused field that is removed from the page (e.g. the AI follow-up
-    // after it is answered) may get no focusout: watch for that.
+    // A focused field that is removed from the page may get no focusout:
+    // watch for that.
     let observer: MutationObserver | null = null;
     const update = (element: EventTarget | null) => {
       observer?.disconnect();

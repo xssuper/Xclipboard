@@ -16,7 +16,7 @@ use objc2::msg_send;
 use objc2_foundation::{NSError, NSString};
 
 /// Must match the file name under Contents/Library/LaunchAgents.
-const AGENT_PLIST: &str = "com.tiez.autostart.plist";
+const AGENT_PLIST: &str = "com.xclipboard.autostart.plist";
 
 // SMAppServiceStatus
 const STATUS_ENABLED: isize = 1;

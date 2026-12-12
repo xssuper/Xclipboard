@@ -22,14 +22,14 @@ pub fn start_window_tracking(_app_handle: AppHandle) {
         let self_pid = std::process::id();
         loop {
             std::thread::sleep(std::time::Duration::from_millis(500));
-            // Only update track if TieZ is NOT actually focused right now,
-            // to avoid overwriting the "previous" app with "TieZ" itself.
+            // Only update track if Xclipboard is NOT actually focused right now,
+            // to avoid overwriting the "previous" app with "Xclipboard" itself.
             if !crate::global_state::IS_MAIN_WINDOW_FOCUSED.load(Ordering::Relaxed) {
                 let info = get_active_app_snapshot();
                 if info.pid != 0 {
                     let name = info.app_name;
                     let pid = info.pid;
-                    if pid != 0 && pid != self_pid && !name.eq_ignore_ascii_case("TieZ") {
+                    if pid != 0 && pid != self_pid && !name.eq_ignore_ascii_case("Xclipboard") {
                         crate::global_state::LAST_ACTIVE_APP_PID.store(pid, Ordering::Relaxed);
                         crate::global_state::set_last_active_app_name(name);
                     }

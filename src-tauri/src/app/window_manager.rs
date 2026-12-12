@@ -906,7 +906,7 @@ fn toggle_window_macos(app_handle: &AppHandle) {
         let (prev_app_name, prev_app_pid) =
             crate::infrastructure::macos_api::window::get_active_app_info();
         let self_pid = std::process::id();
-        if !prev_app_name.is_empty() && !prev_app_name.eq_ignore_ascii_case("TieZ") {
+        if !prev_app_name.is_empty() && !prev_app_name.eq_ignore_ascii_case("Xclipboard") {
             crate::global_state::set_last_active_app_name(prev_app_name);
         }
         if let Ok(pid) = prev_app_pid.parse::<u32>() {

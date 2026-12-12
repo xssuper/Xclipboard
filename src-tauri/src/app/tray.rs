@@ -42,34 +42,34 @@ struct Labels {
 fn labels(language: &str) -> Labels {
     match language {
         "en" => Labels {
-            open: "Open TieZ",
+            open: "Open Xclipboard",
             pause: "Pause Recording",
             settings: "Settings…",
             check_update: "Check for Updates…",
             help: "Help",
-            quit: "Quit TieZ",
-            tooltip: "TieZ",
-            tooltip_paused: "TieZ (recording paused)",
+            quit: "Quit Xclipboard",
+            tooltip: "Xclipboard",
+            tooltip_paused: "Xclipboard (recording paused)",
         },
         "tw" => Labels {
-            open: "打開 TieZ",
+            open: "打開 Xclipboard",
             pause: "暫停記錄",
             settings: "設定…",
             check_update: "檢查更新…",
             help: "使用說明",
-            quit: "結束 TieZ",
-            tooltip: "TieZ",
-            tooltip_paused: "TieZ（已暫停記錄）",
+            quit: "結束 Xclipboard",
+            tooltip: "Xclipboard",
+            tooltip_paused: "Xclipboard（已暫停記錄）",
         },
         _ => Labels {
-            open: "打开 TieZ",
+            open: "打开 Xclipboard",
             pause: "暂停记录",
             settings: "设置…",
             check_update: "检查更新…",
             help: "使用帮助",
-            quit: "退出 TieZ",
-            tooltip: "TieZ",
-            tooltip_paused: "TieZ（已暂停记录）",
+            quit: "退出 Xclipboard",
+            tooltip: "Xclipboard",
+            tooltip_paused: "Xclipboard（已暂停记录）",
         },
     }
 }
@@ -268,7 +268,7 @@ pub fn setup(app: &tauri::App, hide_tray: bool) {
 
     let mut tray_builder = TrayIconBuilder::with_id(TRAY_ID)
         .icon(image)
-        .tooltip("TieZ")
+        .tooltip("Xclipboard")
         .show_menu_on_left_click(false)
         .menu(&menu)
         .on_menu_event(|app, event| on_menu_event(app, event.id.as_ref()))
@@ -319,7 +319,7 @@ mod tests {
         for language in ["zh", "en", "tw", "unknown"] {
             let l = labels(language);
             assert!(!l.open.is_empty() && !l.pause.is_empty() && !l.quit.is_empty());
-            assert!(l.tooltip_paused.starts_with("TieZ"));
+            assert!(l.tooltip_paused.starts_with("Xclipboard"));
         }
     }
 }

@@ -8,13 +8,13 @@
 > 维护者发布正式版或群测试版时，请参阅 [客户端发布流程](docs/RELEASES.md)。
 
 <div align="center">
-  <img src="docs/images/logo.png" alt="TieZ Hero Logo" width="300" />
+  <img src="docs/images/logo.png" alt="Xclipboard Hero Logo" width="300" />
 
   ### **STAY FAST. STAY SYNCED.**
 
   | STARS | VERSION | LICENSE | PLATFORM |
   | :--- | :--- | :--- | :--- |
-  | [![Stars](https://img.shields.io/github/stars/jimuzhe/tiez-clipboard?label=STARS&style=for-the-badge&color=4CAF50)](https://github.com/jimuzhe/tiez-clipboard/stargazers) | [![Version](https://img.shields.io/github/v/release/jimuzhe/tiez-clipboard?label=VERSION&style=for-the-badge&color=2196F3)](https://github.com/jimuzhe/tiez-clipboard/releases) | [![License](https://img.shields.io/badge/LICENSE-GPL--3.0-FF9800?style=for-the-badge)](https://www.gnu.org/licenses/gpl-3.0) | [![Platform](https://img.shields.io/badge/PLATFORM-macOS-f44336?style=for-the-badge)](https://github.com/jimuzhe/tiez-clipboard/releases) |
+  | [![Stars](https://img.shields.io/github/stars/xssuper/Xclipboard?label=STARS&style=for-the-badge&color=4CAF50)](https://github.com/xssuper/Xclipboard/stargazers) | [![Version](https://img.shields.io/github/v/release/xssuper/Xclipboard?label=VERSION&style=for-the-badge&color=2196F3)](https://github.com/xssuper/Xclipboard/releases) | [![License](https://img.shields.io/badge/LICENSE-GPL--3.0-FF9800?style=for-the-badge)](https://www.gnu.org/licenses/gpl-3.0) | [![Platform](https://img.shields.io/badge/PLATFORM-macOS-f44336?style=for-the-badge)](https://github.com/xssuper/Xclipboard/releases) |
 
   [English](./README.md) | [简体中文](./README.zh-CN.md)
 </div>
@@ -39,11 +39,11 @@
 
 ---
 
-## 为什么选择 TieZ?
+## 为什么选择 Xclipboard?
 
 | 极速性能 | 深度工作流 | 本地隐私 | 云端流畅 |
 | :--- | :--- | :--- | :--- |
-| **瞬间响应**<br>Rust 核心层与原生监听器，只为追求毫秒级响应。 | **全能管理**<br>支持富文本、多色标签及高效的 AI 协作。 | **本地安全**<br>数据完全本地化存储，支持对各类敏感信息的预览自动脱敏。 | **多端无感同步**<br>基于 WebDAV 和 MQTT 协议，让剪贴板在设备间流动。 |
+| **瞬间响应**<br>Rust 核心层与原生监听器，只为追求毫秒级响应。 | **全能管理**<br>富文本、多色标签与固定，让每条记录随手可查。 | **本地安全**<br>数据完全本地化存储，支持对各类敏感信息的预览自动脱敏。 | **多端无感同步**<br>基于 WebDAV 和 MQTT 协议，让剪贴板在设备间流动。 |
 
 ---
 
@@ -81,17 +81,17 @@
 | :--- | :--- | :--- |
 | **macOS** | macOS 10.15+ <br>(Apple Silicon / Intel) | `.dmg` / `.app` |
 
-[**下载 TieZ →**](https://tiez.name666.top/zh/)
+[**下载 Xclipboard →**](https://tiez.name666.top/zh/)
 
-测试版在 [Releases](https://github.com/jimuzhe/tiez-clipboard/releases) 页面。
+测试版在 [Releases](https://github.com/xssuper/Xclipboard/releases) 页面。
 
 ---
 
 ## Star History
 
 <div align="center">
-  <a href="https://star-history.com/#jimuzhe/tiez-clipboard&Date">
-    <img src="https://api.star-history.com/svg?repos=jimuzhe/tiez-clipboard&type=Date" alt="Star History Chart" width="800" />
+  <a href="https://star-history.com/#xssuper/Xclipboard&Date">
+    <img src="https://api.star-history.com/svg?repos=xssuper/Xclipboard&type=Date" alt="Star History Chart" width="800" />
   </a>
 </div>
 
@@ -99,7 +99,7 @@
 
 ## 交流与赞助
 
-如果 TieZ 提高了你的工作效率，欢迎赞助本项目持续演进。
+如果 Xclipboard 提高了你的工作效率，欢迎赞助本项目持续演进。
 
 <div align="center">
   <table style="border: none;">

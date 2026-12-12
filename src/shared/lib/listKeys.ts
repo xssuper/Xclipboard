@@ -12,7 +12,7 @@ export interface ListCover {
   editingInline: boolean;
   /** A modal dialog (confirm, update) is open. */
   dialogOpen: boolean;
-  /** A text field other than the search box has focus (e.g. an AI follow-up). */
+  /** A text field other than the search box has focus. */
   textFieldFocused: boolean;
 }
 

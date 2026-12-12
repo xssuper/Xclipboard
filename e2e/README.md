@@ -23,7 +23,7 @@ npm run harness -- --port 1422            # 只开预览，手动看界面
   标签、备注都会改变之后 `get_clipboard_history` 的结果。
 - **默认设置 = 真实首次安装的默认值**：`vite.config.mjs` 直接从 `src-tauri/src/database.rs`
   读取 `INSERT OR IGNORE INTO settings` 的默认值注入页面，不会和 app 脱节。
-  单个测试需要别的设置时用 URL 参数：`/?set=app.arrow_key_selection:true,ai_enabled:true`。
+  单个测试需要别的设置时用 URL 参数：`/?set=app.arrow_key_selection:true`。
 - 新复制的内容：`window.__pushItem({...})` 会走真实的 `clipboard-updated` 事件；推之前用
   `window.__listenerCount('clipboard-updated') > 0` 确认 app 已在监听。
 - `harness/preview-state.ts` 只负责 `?view=emoji|transfer`、`?compact=1` 等预览专用的视图切换。

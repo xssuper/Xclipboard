@@ -361,7 +361,7 @@ export const useKeyboardNavigation = ({
       const target = e.target as HTMLElement;
       const tagName = target.tagName;
       // Only the search box itself: other fields share its look and class
-      // (e.g. the AI follow-up answer) but keep their keys.
+      // but keep their keys.
       const isSearchInput = target === searchInputRef.current;
       const isAnyInput = tagName === "INPUT" || tagName === "TEXTAREA";
       const isEditable = isAnyInput || target.isContentEditable === true;
