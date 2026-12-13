@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-/// v0.2.8 Rename Migration: 贴汁 -> TieZ
+/// v0.2.8 Rename Migration: 贴汁 -> Xclipboard
 pub fn perform_migration_v028(default_app_dir: &PathBuf) {
     let mut old_app_dirs_to_check = Vec::new();
 
@@ -48,21 +48,21 @@ pub fn perform_migration_v028(default_app_dir: &PathBuf) {
             // 1. Data Migration Logic
             if !default_app_dir.exists() {
                 println!(
-                    ">>> [MIGRATION] Renaming old data folder {:?} to 'TieZ'...",
+                    ">>> [MIGRATION] Renaming old data folder {:?} to 'Xclipboard'...",
                     old_app_dir
                 );
                 success = std::fs::rename(&old_app_dir, &default_app_dir).is_ok();
             } else if old_db.exists() && !new_db.exists() {
                 println!(
-                    ">>> [MIGRATION] Pulling old data from {:?} to 'TieZ'...",
+                    ">>> [MIGRATION] Pulling old data from {:?} to 'Xclipboard'...",
                     old_app_dir
                 );
                 let _ = std::fs::create_dir_all(&default_app_dir);
                 if std::fs::copy(&old_db, &new_db).is_ok() {
                     success = true;
-                    let old_log = old_app_dir.join("tiez.log");
+                    let old_log = old_app_dir.join("xclip.log");
                     if old_log.exists() {
-                        let _ = std::fs::copy(&old_log, default_app_dir.join("tiez.log"));
+                        let _ = std::fs::copy(&old_log, default_app_dir.join("xclip.log"));
                     }
                 }
             } else if old_db.exists() && new_db.exists() {
@@ -76,7 +76,7 @@ pub fn perform_migration_v028(default_app_dir: &PathBuf) {
 
                     if std::fs::copy(&old_db, &new_db).is_ok() {
                         success = true;
-                        println!(">>> [MIGRATION] Successfully migrated old database to TieZ.");
+                        println!(">>> [MIGRATION] Successfully migrated old database to Xclipboard.");
                     } else {
                         let _ = std::fs::rename(&backup_db, &new_db);
                     }

@@ -29,7 +29,7 @@ const SNAPSHOT_PUSH_MIN_INTERVAL_SECS: i64 = 5 * 60;
 const MIN_SNAPSHOT_INTERVAL_MIN: i64 = 5;
 const MAX_SNAPSHOT_INTERVAL_MIN: i64 = 1440;
 const SYNC_FETCH_PAGE_SIZE: i32 = 1000;
-const DEFAULT_WEBDAV_BASE_PATH: &str = "tiez-sync";
+const DEFAULT_WEBDAV_BASE_PATH: &str = "xclip-sync";
 const MAX_REMOTE_SNAPSHOTS: usize = 24;
 const MAX_INLINE_IMAGE_BYTES: usize = 8 * 1024 * 1024;
 /// WebDAV uploads images one at a time as blobs, so they may be bigger.
@@ -2290,7 +2290,7 @@ fn webdav_url_for(cfg: &CloudSyncConfig, relative_path: &str) -> String {
 }
 
 /// Builds a user-facing error from a failed response without leaking its body;
-/// the full (capped) body and URL go to tiez.log instead.
+/// the full (capped) body and URL go to xclip.log instead.
 async fn http_failure_error(resp: Response, context: &str, url: &str) -> AppError {
     let status = resp.status();
     let text = resp.text().await.unwrap_or_default();
@@ -4479,7 +4479,7 @@ fn check_and_create_emoji_sync_op(app: &AppHandle) -> AppResult<Option<(CloudSyn
         html_content: None,
         content_blob_hash: None,
         html_blob_hash: None,
-        source_app: "TieZ".to_string(),
+        source_app: "Xclipboard".to_string(),
         timestamp,
         created_at: timestamp,
         last_used_at: 0,
@@ -4700,7 +4700,7 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .unwrap_or_default()
             .as_nanos();
-        let dir = std::env::temp_dir().join(format!("tiez-cloud-sync-{name}-{unique}"));
+        let dir = std::env::temp_dir().join(format!("xclip-cloud-sync-{name}-{unique}"));
         fs::create_dir_all(&dir).expect("create temp dir");
         dir
     }
@@ -4788,7 +4788,7 @@ mod tests {
             webdav_url: format!("http://{addr}"),
             webdav_username: String::new(),
             webdav_password: String::new(),
-            webdav_base_path: "tiez-sync".to_string(),
+            webdav_base_path: "xclip-sync".to_string(),
             content_prefs: CloudSyncContentPrefs::default(),
             e2e: None,
         };
@@ -4821,7 +4821,7 @@ mod tests {
         let skipped = process_items_blobs_before_push(
             &client,
             &cfg,
-            "tiez-sync/blobs",
+            "xclip-sync/blobs",
             &mut HashMap::new(),
             &mut items,
         )

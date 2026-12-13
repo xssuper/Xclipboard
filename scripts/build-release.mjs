@@ -22,8 +22,8 @@ if (existsSync(resolve(".env")) && typeof process.loadEnvFile === "function") {
 
 const env = {
   ...process.env,
-  TIEZ_PLATFORM: platform,
-  TIEZ_RELEASE_CHANNEL: channel
+  XCLIP_PLATFORM: platform,
+  XCLIP_RELEASE_CHANNEL: channel
 };
 const node = process.execPath;
 const generatedFiles = [

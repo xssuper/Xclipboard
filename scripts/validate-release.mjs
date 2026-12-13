@@ -10,10 +10,10 @@ const cargoVersion = cargoToml.match(/^version = "([^"]+)"$/m)?.[1];
 const semverPattern = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 
 function detectPlatform() {
-  const value = (process.env.TIEZ_PLATFORM || process.argv[2] || "").trim().toLowerCase();
+  const value = (process.env.XCLIP_PLATFORM || process.argv[2] || "").trim().toLowerCase();
   if (["windows", "win"].includes(value)) return "windows";
   if (["macos", "mac", "darwin"].includes(value)) return "macos";
-  throw new Error("Set TIEZ_PLATFORM to windows or macos before validating a release");
+  throw new Error("Set XCLIP_PLATFORM to windows or macos before validating a release");
 }
 
 function fail(message) {
@@ -22,7 +22,7 @@ function fail(message) {
 }
 
 const platform = detectPlatform();
-const channel = (process.env.TIEZ_RELEASE_CHANNEL || process.argv[3] || "stable").trim().toLowerCase();
+const channel = (process.env.XCLIP_RELEASE_CHANNEL || process.argv[3] || "stable").trim().toLowerCase();
 if (!["stable", "beta"].includes(channel)) {
   fail(`unsupported release channel: ${channel}`);
 }

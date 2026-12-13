@@ -9,7 +9,7 @@ pub struct ReleaseBuildInfo {
 
 #[tauri::command]
 pub fn get_release_build_info() -> ReleaseBuildInfo {
-    let configured_channel = option_env!("TIEZ_RELEASE_CHANNEL").unwrap_or("stable");
+    let configured_channel = option_env!("XCLIP_RELEASE_CHANNEL").unwrap_or("stable");
     let channel = match configured_channel {
         "beta" => "beta",
         _ => "stable",
@@ -104,7 +104,7 @@ mod tests {
 
     #[test]
     fn beta_endpoint_switches_or_adds_the_channel() {
-        let base = "https://tiez.name666.top/api/v1/latest-version";
+        let base = "https://github.com/xssuper/Xclipboard/api/v1/latest-version";
         assert_eq!(
             beta_endpoint(&format!("{base}?target={{{{target}}}}&channel=stable")),
             format!("{base}?target={{{{target}}}}&channel=beta")

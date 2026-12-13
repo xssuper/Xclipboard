@@ -490,7 +490,7 @@ mod tests {
 
     #[test]
     fn saving_a_file_onto_itself_keeps_its_content() {
-        let dir = std::env::temp_dir().join(format!("tiez-save-as-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("xclip-save-as-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let file = dir.join("photo.png");
         std::fs::write(&file, b"image bytes").unwrap();

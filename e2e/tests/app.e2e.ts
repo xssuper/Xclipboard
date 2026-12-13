@@ -450,7 +450,7 @@ test('鼠标和方向键共用一个选中项：鼠标移到哪条就选中哪�
     }, rows[1].id);
   const pressDown = async () => {
     await browser.evaluate(() => {
-      for (const cb of (window as any).__tiezEventHandlers.get('navigation-action')) cb({ payload: 'down' });
+      for (const cb of (window as any).__xclipEventHandlers.get('navigation-action')) cb({ payload: 'down' });
       return null;
     });
     await new Promise((r) => setTimeout(r, 150));

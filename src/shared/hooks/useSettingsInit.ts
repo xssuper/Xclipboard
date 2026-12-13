@@ -65,11 +65,11 @@ export const useSettingsInit = ({
           setCompactMode(result["app.compact_mode"] === "true");
 
           try {
-            localStorage.setItem("tiez_theme", loadedTheme);
-            localStorage.setItem("tiez_native_palette", nativePalette);
-            localStorage.setItem("tiez_color_mode", loadedColorMode);
+            localStorage.setItem("xclip_theme", loadedTheme);
+            localStorage.setItem("xclip_native_palette", nativePalette);
+            localStorage.setItem("xclip_color_mode", loadedColorMode);
             localStorage.setItem(
-              "tiez_compact_mode",
+              "xclip_compact_mode",
               result["app.compact_mode"] === "true" ? "true" : "false"
             );
           } catch {
@@ -79,7 +79,7 @@ export const useSettingsInit = ({
           if (result["app.language"]) {
             setLanguage(result["app.language"] as Locale);
             try {
-              localStorage.setItem("tiez_language", result["app.language"]);
+              localStorage.setItem("xclip_language", result["app.language"]);
             } catch {
               // Ignore localStorage errors
             }

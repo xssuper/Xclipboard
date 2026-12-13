@@ -28,7 +28,7 @@ const now = Date.now();
 
 // ---- Settings --------------------------------------------------------------
 
-const injectedDefaults = (window as any).__TIEZ_DEFAULT_SETTINGS__ as Record<string, string> | undefined;
+const injectedDefaults = (window as any).__XCLIP_DEFAULT_SETTINGS__ as Record<string, string> | undefined;
 // Fail loudly: without the injected defaults the preview would silently run on
 // empty settings, which is exactly the drift this file exists to prevent.
 if (!injectedDefaults || Object.keys(injectedDefaults).length < 50) {

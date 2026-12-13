@@ -1,5 +1,5 @@
 /**
- * Colour maths for keeping copied rich text readable on TieZ's cards: text
+ * Colour maths for keeping copied rich text readable on Xclipboard's cards: text
  * copied from an app in dark mode often carries a near-white colour that
  * vanishes on a light card (and the reverse).
  */

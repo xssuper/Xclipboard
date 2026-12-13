@@ -67,9 +67,9 @@ export function useAnnouncements() {
 
     try {
       const pingUrl =
-        import.meta.env.VITE_TIEZ_ANNOUNCEMENT_PING_URL ||
+        import.meta.env.VITE_XCLIP_ANNOUNCEMENT_PING_URL ||
         import.meta.env.VITE_PING_URL ||
-        `${import.meta.env.VITE_API_BASE_URL || "https://tiez.name666.top"}/api/v1/ping`;
+        `${import.meta.env.VITE_API_BASE_URL || "https://github.com/xssuper/Xclipboard"}/api/v1/ping`;
       
       // One id per device, shared with the startup ping. A device keeps the
       // id this window made before, so an update doesn't count it as new; the

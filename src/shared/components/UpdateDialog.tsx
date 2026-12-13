@@ -28,7 +28,7 @@ const UpdateDialog = ({
   t
 }: UpdateDialogProps) => {
   const handleOpenWebsite = () => {
-    openUrl("https://tiez.name666.top/");
+    openUrl("https://github.com/xssuper/Xclipboard/");
   };
 
   return (

@@ -33,7 +33,7 @@ interface TagInfo {
 }
 
 export default function TagManager({ t, theme, privacyProtection, primaryPasteKeepsFormat = true }: TagManagerProps) {
-    const TAG_MANAGER_VIEW_MODE_KEY = "tiez_tag_manager_view_mode";
+    const TAG_MANAGER_VIEW_MODE_KEY = "xclip_tag_manager_view_mode";
     const TAG_MANAGER_SPLIT_MIN_WIDTH = 320;
     const [tags, setTags] = useState<TagInfo[]>([]);
     const [tagSearch, setTagSearch] = useState('');
@@ -50,7 +50,7 @@ export default function TagManager({ t, theme, privacyProtection, primaryPasteKe
     const [initialLoading, setInitialLoading] = useState(true);
     const [viewMode, setViewMode] = useState<'list' | 'grid'>(() => {
         try {
-            const saved = window.localStorage.getItem(TAG_MANAGER_VIEW_MODE_KEY);
+            const saved = window.localStorage.getItem(TAG_MANAGER_VIEW_MODE_KEY) || window.localStorage.getItem("tiez_tag_manager_view_mode");
             return saved === 'list' ? 'list' : 'grid';
         } catch {
             return 'grid';

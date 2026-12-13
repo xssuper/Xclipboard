@@ -2,7 +2,7 @@
 //!
 //! On macOS `local_ip_address` never frees the list `getifaddrs` returns, and
 //! network recovery reads it every few seconds, so memory grew for as long as
-//! TieZ ran. macOS reads the list here and frees it; other platforms keep the
+//! Xclipboard ran. macOS reads the list here and frees it; other platforms keep the
 //! crate, which frees what it allocates there.
 
 use std::net::IpAddr;

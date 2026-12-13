@@ -23,13 +23,13 @@ jobs:
 
     runs-on: ${{ matrix.platform }}
     env:
-      TIEZ_PLATFORM: windows
-      TIEZ_RELEASE_CHANNEL: stable
-      TIEZ_ANNOUNCEMENT_PING_URL: ${{ vars.TIEZ_ANNOUNCEMENT_PING_URL }}
-      VITE_TIEZ_ANNOUNCEMENT_PING_URL: ${{ vars.TIEZ_ANNOUNCEMENT_PING_URL }}
-      TIEZ_UPDATE_ENDPOINT: ${{ vars.TIEZ_UPDATE_ENDPOINT }}
-      VITE_TIEZ_UPDATE_ENDPOINT: ${{ vars.TIEZ_UPDATE_ENDPOINT }}
-      TIEZ_UPDATER_PUBLIC_KEY: ${{ vars.TIEZ_UPDATER_PUBLIC_KEY }}
+      XCLIP_PLATFORM: windows
+      XCLIP_RELEASE_CHANNEL: stable
+      XCLIP_ANNOUNCEMENT_PING_URL: ${{ vars.XCLIP_ANNOUNCEMENT_PING_URL }}
+      VITE_XCLIP_ANNOUNCEMENT_PING_URL: ${{ vars.XCLIP_ANNOUNCEMENT_PING_URL }}
+      XCLIP_UPDATE_ENDPOINT: ${{ vars.XCLIP_UPDATE_ENDPOINT }}
+      VITE_XCLIP_UPDATE_ENDPOINT: ${{ vars.XCLIP_UPDATE_ENDPOINT }}
+      XCLIP_UPDATER_PUBLIC_KEY: ${{ vars.XCLIP_UPDATER_PUBLIC_KEY }}
     steps:
       - uses: actions/checkout@v5
 
@@ -83,6 +83,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $version = (Get-Content package.json | ConvertFrom-Json).version
-          $portable = 'artifacts/portable/tiez-portable.zip'
+          $portable = 'artifacts/portable/xclip-portable.zip'
           $assetName = "Xclipboard_${version}_x64_portable.zip"
           gh release upload "v$version" "$portable#$assetName" --repo $env:GITHUB_REPOSITORY --clobber

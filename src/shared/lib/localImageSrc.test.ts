@@ -3,8 +3,8 @@ import { assetUrlToFilePath } from "./localImageSrc";
 
 describe("assetUrlToFilePath", () => {
   test("macOS / Linux asset URL", () => {
-    expect(assetUrlToFilePath(`asset://localhost/${encodeURIComponent("/Users/me/Library/TieZ/attachments/a b.png")}`))
-      .toBe("/Users/me/Library/TieZ/attachments/a b.png");
+    expect(assetUrlToFilePath(`asset://localhost/${encodeURIComponent("/Users/me/Library/Xclipboard/attachments/a b.png")}`))
+      .toBe("/Users/me/Library/Xclipboard/attachments/a b.png");
   });
 
   test("Windows asset URL (http and https schemes)", () => {
@@ -16,7 +16,7 @@ describe("assetUrlToFilePath", () => {
   });
 
   test("drops a cache-busting query", () => {
-    expect(assetUrlToFilePath(`asset://localhost/${encodeURIComponent("/tmp/x.png")}?tiez_rev=3`)).toBe("/tmp/x.png");
+    expect(assetUrlToFilePath(`asset://localhost/${encodeURIComponent("/tmp/x.png")}?xclip_rev=3`)).toBe("/tmp/x.png");
   });
 
   test("plain local paths pass through; remote and data sources are not files", () => {

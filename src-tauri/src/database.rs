@@ -328,7 +328,7 @@ pub fn seed_defaults(conn: &Connection) -> Result<()> {
         "INSERT OR IGNORE INTO settings (key, value) VALUES ('app.deduplicate', 'true')",
         [],
     );
-    // 「后台启动」: on Windows TieZ lives in the tray; on macOS a Dock app that
+    // 「后台启动」: on Windows Xclipboard lives in the tray; on macOS a Dock app that
     // opens without a window looks broken, so it starts off there.
     let _ = conn.execute(
         "INSERT OR IGNORE INTO settings (key, value) VALUES ('app.silent_start', ?1)",
@@ -441,7 +441,7 @@ pub fn seed_defaults(conn: &Connection) -> Result<()> {
         [],
     );
     let _ = conn.execute(
-        // 12345 is NetBus's port, so port scans name TieZ a trojan (#157).
+        // 12345 is NetBus's port, so port scans name Xclipboard a trojan (#157).
         // Only new installs get the new one; saved ports (and phones that
         // bookmarked them) stay as they are.
         "INSERT OR IGNORE INTO settings (key, value) VALUES ('file_server_port', '28462')",
@@ -497,7 +497,7 @@ pub fn seed_defaults(conn: &Connection) -> Result<()> {
         "UPDATE settings
          SET value = ''
          WHERE key = 'mqtt_server'
-           AND value = 'tiez.name666.top'
+           AND value = 'github.com/xssuper/Xclipboard'
            AND COALESCE((SELECT value FROM settings WHERE key = 'mqtt_enabled'), 'false') = 'false'",
         [],
     );
@@ -568,7 +568,7 @@ pub fn seed_defaults(conn: &Connection) -> Result<()> {
         [],
     );
     let _ = conn.execute(
-        "INSERT OR IGNORE INTO settings (key, value) VALUES ('cloud_sync_webdav_base_path', 'tiez-sync')",
+        "INSERT OR IGNORE INTO settings (key, value) VALUES ('cloud_sync_webdav_base_path', 'xclip-sync')",
         [],
     );
     let _ = conn.execute(
@@ -869,7 +869,7 @@ mod tests {
 
     #[test]
     fn entry_files_are_found_after_the_data_folder_moved() {
-        let root = std::env::temp_dir().join(format!("tiez-entry-file-{}", uuid::Uuid::new_v4()));
+        let root = std::env::temp_dir().join(format!("xclip-entry-file-{}", uuid::Uuid::new_v4()));
         let data_dir = root.join("com.tiez");
         std::fs::create_dir_all(data_dir.join("attachments")).unwrap();
         let moved = data_dir.join("attachments").join("img_1.png");
@@ -893,7 +893,7 @@ mod tests {
 
     #[test]
     fn image_sync_hash_matches_file_and_data_url_representations() {
-        let path = std::env::temp_dir().join(format!("tiez-sync-hash-{}.png", std::process::id()));
+        let path = std::env::temp_dir().join(format!("xclip-sync-hash-{}.png", std::process::id()));
         let bytes = [0_u8, 1, 2, 3, 250, 251, 252];
         std::fs::write(&path, bytes).expect("write hash fixture");
         let data_url = format!(

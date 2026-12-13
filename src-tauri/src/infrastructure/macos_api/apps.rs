@@ -99,7 +99,7 @@ fn sample_url(ext: &str) -> Option<Retained<NSURL>> {
     if ext == WEB_LINK {
         return NSURL::URLWithString(&NSString::from_str("https://example.com"));
     }
-    let dir = std::env::temp_dir().join("tiez-open-with");
+    let dir = std::env::temp_dir().join("xclip-open-with");
     let sample = dir.join(format!("sample.{ext}"));
     if !sample.is_file() {
         std::fs::create_dir_all(&dir).ok()?;

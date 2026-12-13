@@ -14,8 +14,8 @@ if (applyVersion.status !== 0) {
 const isCi = process.env.GITHUB_ACTIONS === "true" || process.env.CI === "true";
 
 const requiredInCi = [
-  "TIEZ_UPDATE_ENDPOINT",
-  "TIEZ_ANNOUNCEMENT_PING_URL"
+  "XCLIP_UPDATE_ENDPOINT",
+  "XCLIP_ANNOUNCEMENT_PING_URL"
 ];
 
 for (const key of requiredInCi) {
@@ -29,14 +29,14 @@ const configPath = resolve("src-tauri/tauri.conf.json");
 const config = JSON.parse(readFileSync(configPath, "utf8"));
 
 const updateEndpoint =
-  process.env.TIEZ_UPDATE_ENDPOINT?.trim() ||
-  process.env.VITE_TIEZ_UPDATE_ENDPOINT?.trim();
+  process.env.XCLIP_UPDATE_ENDPOINT?.trim() ||
+  process.env.VITE_XCLIP_UPDATE_ENDPOINT?.trim();
 const updaterPublicKey =
-  process.env.TIEZ_UPDATER_PUBLIC_KEY?.trim() ||
+  process.env.XCLIP_UPDATER_PUBLIC_KEY?.trim() ||
   config.plugins?.updater?.pubkey?.trim();
-const releaseChannel = (process.env.TIEZ_RELEASE_CHANNEL || "stable").trim().toLowerCase();
+const releaseChannel = (process.env.XCLIP_RELEASE_CHANNEL || "stable").trim().toLowerCase();
 if (!["stable", "beta"].includes(releaseChannel)) {
-  console.error("[configure-release] TIEZ_RELEASE_CHANNEL must be stable or beta");
+  console.error("[configure-release] XCLIP_RELEASE_CHANNEL must be stable or beta");
   process.exit(1);
 }
 

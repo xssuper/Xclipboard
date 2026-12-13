@@ -46,7 +46,7 @@ fn now_ms() -> u64 {
         .as_millis() as u64
 }
 
-/// Skip tap feedback briefly after TieZ posts a synthetic ⌘V (schedule_paste_sound handles that).
+/// Skip tap feedback briefly after Xclipboard posts a synthetic ⌘V (schedule_paste_sound handles that).
 pub fn suppress_paste_sound_briefly() {
     SUPPRESS_CMDV_SOUND_UNTIL_MS.store(now_ms().saturating_add(250), Ordering::Release);
 }
@@ -219,7 +219,7 @@ pub fn start_paste_key_monitor() {
     }
 
     std::thread::Builder::new()
-        .name("tiez-paste-key-monitor".into())
+        .name("xclip-paste-key-monitor".into())
         .spawn(|| {
             // Keep polling forever: after a tap is torn down (e.g. user revokes
             // Accessibility), re-create it once permission returns — without

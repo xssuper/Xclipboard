@@ -10,7 +10,7 @@ function detectPlatform() {
   if (arg === "macos" || arg === "mac") return "macos";
   if (arg === "windows" || arg === "win") return "windows";
 
-  const env = process.env.TIEZ_PLATFORM?.trim().toLowerCase();
+  const env = process.env.XCLIP_PLATFORM?.trim().toLowerCase();
   if (env === "macos" || env === "mac") return "macos";
   if (env === "windows" || env === "win") return "windows";
 
@@ -22,14 +22,14 @@ function detectPlatform() {
 
 function detectChannel() {
   const arg = process.argv[3]?.trim().toLowerCase();
-  const env = process.env.TIEZ_RELEASE_CHANNEL?.trim().toLowerCase();
+  const env = process.env.XCLIP_RELEASE_CHANNEL?.trim().toLowerCase();
   const channel = arg || env || "stable";
   return channel === "stable" || channel === "beta" ? channel : null;
 }
 
 const platform = detectPlatform();
 if (!platform) {
-  console.error("[apply-app-version] Unable to detect a supported platform. Set TIEZ_PLATFORM=macos or windows.");
+  console.error("[apply-app-version] Unable to detect a supported platform. Set XCLIP_PLATFORM=macos or windows.");
   process.exit(1);
 }
 const channel = detectChannel();
@@ -40,7 +40,7 @@ if (!channel) {
 
 // Backward compatibility for the previous flat versions.json format.
 const channelVersions = versions[channel] || (channel === "stable" ? versions : null);
-const version = process.env.TIEZ_APP_VERSION?.trim() || channelVersions?.[platform];
+const version = process.env.XCLIP_APP_VERSION?.trim() || channelVersions?.[platform];
 
 if (!version) {
   console.error(`[apply-app-version] No ${channel} version configured for platform: ${platform}`);

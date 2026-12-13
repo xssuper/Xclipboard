@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { isTauriRuntime } from "../../../shared/lib/tauriRuntime";
 
-const CHANGED_EVENT = "tiez:e2e-key-changed";
+const CHANGED_EVENT = "xclip:e2e-key-changed";
 
 /** The end-to-end key (docs/E2E-ENCRYPTION.md); "" when encryption is off. */
 export const useE2eKey = () => {

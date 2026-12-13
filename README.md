@@ -126,7 +126,7 @@ If Xclipboard makes your life easier, consider supporting the journey.
   </table>
   <br>
   <p>Your support keeps the project active and the developer caffeinated!</p>
-  <a href="https://tiez.name666.top/zh/sponsors.html"><strong>View Sponsor List</strong></a>
+  <a href="https://github.com/xssuper/Xclipboard/releases/latest"><strong>View Sponsor List</strong></a>
 </div>
 
 ---

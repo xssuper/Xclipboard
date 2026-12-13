@@ -1,4 +1,4 @@
-// Verbatim migrations.rs of TieZ v1.0.0.beta.1 (git ffd089e), kept to rebuild that
+// Verbatim migrations.rs of Xclipboard v1.0.0.beta.1 (git ffd089e), kept to rebuild that
 // version's database schema in upgrade tests. Do not edit.
 #![allow(dead_code, unused_imports)]
 use rusqlite::{params, Connection, Result};

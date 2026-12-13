@@ -174,7 +174,7 @@ pub fn setup_clipboard_panel(window: &tauri::WebviewWindow) -> Result<(), String
     // SAFETY: the block only touches AppKit on the main queue it is added to.
     unsafe { objc2_foundation::NSOperationQueue::mainQueue().addOperationWithBlock(&block) };
     // Keep visibility under our resign-key state machine. NSPanel defaults can
-    // otherwise order the panel out when TieZ is activated/deactivated without
+    // otherwise order the panel out when Xclipboard is activated/deactivated without
     // updating `clipboard_panel_visible`, leaving the next hotkey invocation in
     // a visible-but-not-key (or internally-visible-but-actually-hidden) state.
     panel.set_hides_on_deactivate(false);
@@ -290,7 +290,7 @@ fn configure_native_title_bar(window: &objc2_app_kit::NSWindow) {
         // bar (centre 19pt in, 20pt down on macOS 26/27), level with the
         // header row, and keeps it there through every relayout.
         let toolbar: *mut AnyObject = msg_send![objc2::class!(NSToolbar), alloc];
-        let id = objc2_foundation::NSString::from_str("tiez-title-bar");
+        let id = objc2_foundation::NSString::from_str("xclip-title-bar");
         let toolbar: *mut AnyObject = msg_send![toolbar, initWithIdentifier: &*id];
         if !toolbar.is_null() {
             let _: () = msg_send![toolbar, setShowsBaselineSeparator: false];
@@ -351,7 +351,7 @@ fn overlay_presented_generation() -> &'static AtomicU64 {
     &PRESENTED_GEN
 }
 
-/// Show the non-activating panel and make it key without activating TieZ.
+/// Show the non-activating panel and make it key without activating Xclipboard.
 #[cfg(target_os = "macos")]
 pub fn show_clipboard_panel(app: &AppHandle) -> bool {
     use std::sync::atomic::Ordering;

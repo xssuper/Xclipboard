@@ -7,7 +7,7 @@ type Handler = (event: { payload: unknown }) => void;
 // pre-bundled @tauri-apps packages with this alias baked in (now excluded in
 // vite.config.mjs); this keeps such a regression from silently splitting the
 // app's listeners from the mock backend's events.
-const registry = (): Map<string, Set<Handler>> => ((window as any).__tiezEventHandlers ??= new Map());
+const registry = (): Map<string, Set<Handler>> => ((window as any).__xclipEventHandlers ??= new Map());
 const handlersFor = (name: string): Set<Handler> => {
   const map = registry();
   if (!map.has(name)) map.set(name, new Set());

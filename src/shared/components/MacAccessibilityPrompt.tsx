@@ -6,9 +6,9 @@ import { isTauriRuntime } from "../lib/tauriRuntime";
 import { requestMacAccessibility } from "../lib/macAccessibility";
 import ConfirmDialog from "./ConfirmDialog";
 
-const POSTPONED_KEY = "tiez_accessibility_prompt_postponed";
+const POSTPONED_KEY = "xclip_accessibility_prompt_postponed";
 const wasPostponed = () => {
-  try { return localStorage.getItem(POSTPONED_KEY) === "1"; } catch { return false; }
+  try { return localStorage.getItem(POSTPONED_KEY) ?? localStorage.getItem("tiez_accessibility_prompt_postponed") === "1"; } catch { return false; }
 };
 const markPostponed = () => {
   try { localStorage.setItem(POSTPONED_KEY, "1"); } catch { /* private mode: ask again next time */ }

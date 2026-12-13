@@ -41,9 +41,9 @@ export default defineConfig({
     {
       // Before the app's own module runs: the first-run settings (an inline
       // script, so it runs before any module) and the Tauri runtime stub.
-      name: 'tiez-harness-tauri-internals',
+      name: 'xclip-harness-tauri-internals',
       transformIndexHtml: () => [
-        { tag: 'script', children: `window.__TIEZ_DEFAULT_SETTINGS__ = ${JSON.stringify(defaultSettings)};`, injectTo: 'head-prepend' },
+        { tag: 'script', children: `window.__XCLIP_DEFAULT_SETTINGS__ = ${JSON.stringify(defaultSettings)};`, injectTo: 'head-prepend' },
         { tag: 'script', attrs: { type: 'module', src: '/e2e/harness/tauri-internals.ts' }, injectTo: 'head-prepend' },
       ],
     },

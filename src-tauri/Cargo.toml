@@ -1,10 +1,10 @@
 [package]
-name = "tiez-app"
-version = "1.1.1"
+name = "xclip-app"
+version = "1.1.2"
 description = "A Tauri App"
 authors = ["you"]
 edition = "2021"
-default-run = "tiez-app"
+default-run = "xclip-app"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 

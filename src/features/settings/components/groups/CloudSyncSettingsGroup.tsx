@@ -279,8 +279,8 @@ const CloudSyncSettingsGroup = ({
                             className="search-input settings-field"
                             value={cloudSyncWebdavBasePath}
                             onChange={(e) => setCloudSyncWebdavBasePath(e.target.value)}
-                            onBlur={() => saveCloudSync("cloud_sync_webdav_base_path", cloudSyncWebdavBasePath.trim() || "tiez-sync")}
-                            placeholder="tiez-sync"
+                            onBlur={() => saveCloudSync("cloud_sync_webdav_base_path", cloudSyncWebdavBasePath.trim() || "xclip-sync")}
+                            placeholder="xclip-sync"
                         />
                     </div>
 
