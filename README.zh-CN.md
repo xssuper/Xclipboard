@@ -8,7 +8,7 @@
 > 维护者发布正式版或群测试版时，请参阅 [客户端发布流程](docs/RELEASES.md)。
 
 <div align="center">
-  <img src="docs/images/logo.png" alt="Xclipboard Hero Logo" width="300" />
+  <img src="docs/images/logo.png" alt="Xclipboard Hero Logo" width="180" />
 
   ### **STAY FAST. STAY SYNCED.**
 
@@ -53,7 +53,7 @@ Xclipboard 是基于 [TieZ](https://github.com/jimuzhe/tiez-clipboard) 的个人
 
 | 极速性能 | 深度工作流 | 本地隐私 | 云端流畅 |
 | :--- | :--- | :--- | :--- |
-| **瞬间响应**<br>Rust 核心层与原生监听器，只为追求毫秒级响应。 | **全能管理**<br>富文本、多色标签与固定，让每条记录随手可查。 | **本地安全**<br>数据完全本地化存储，支持对各类敏感信息的预览自动脱敏。 | **多端无感同步**<br>基于 WebDAV 和 MQTT 协议，让剪贴板在设备间流动。 |
+| **瞬间响应**<br>Rust 核心层与原生监听器，只为追求毫秒级响应。 | **全能管理**<br>富文本、多色标签与固定，让每条记录随手可查。 | **本地安全**<br>数据完全本地化存储，支持对各类敏感信息的预览自动脱敏。 | **多端无感同步**<br>基于 WebDAV 协议的无缝跨设备同步。 |
 
 ---
 
@@ -62,7 +62,7 @@ Xclipboard 是基于 [TieZ](https://github.com/jimuzhe/tiez-clipboard) 的个人
 ### 基础体验
 - **原生效率**：基于 Tauri 2 和 Rust 构建，极致的内存占用与流畅度。
 - **智能采集**：自动记录文字、富文本 (HTML)、图片、文件和目录路径。
-- **现代美学**：完美支持 云母/亚克力 背景效果及暗黑模式，内置 **5 款经过精心调优的主题样式**。
+- **现代美学**：完美支持 云母/亚克力 背景效果及暗黑模式，内置 **8 款精心调优的主题样式**。
 - **贴边收纳**：支持自动停靠在屏幕边缘，节省桌面空间且随时呼出。
 
 ### 管理与增强
@@ -73,9 +73,7 @@ Xclipboard 是基于 [TieZ](https://github.com/jimuzhe/tiez-clipboard) 的个人
 
 ### 网络与传输
 - **WebDAV 同步**：数据由你掌控，实现完美的跨设备历史同步。
-- **局域网传输**：在局域网内无缝且极速地传输文件和内容。
-- **秒传验证码**：手机端收到的短信验证码，瞬间同步至你正在操作的设备。
-- **MQTT 协议**：基于极轻量协议的同步方案，确保不同网络环境下的高实时性。
+- **加密导出/导入**：带密码保护的备份文件，导入前需确认。
 
 ### 效率提速
 - **外部协作**：一键调用外部编辑器修改内容，存盘后自动写回记录。
@@ -91,7 +89,7 @@ Xclipboard 是基于 [TieZ](https://github.com/jimuzhe/tiez-clipboard) 的个人
 | :--- | :--- | :--- |
 | **macOS** | macOS 10.15+ <br>(Apple Silicon / Intel) | `.dmg` / `.app` |
 
-[**下载 Xclipboard →**](https://tiez.name666.top/zh/)
+[**下载 Xclipboard →**](https://github.com/xssuper/Xclipboard/releases/latest)
 
 测试版在 [Releases](https://github.com/xssuper/Xclipboard/releases) 页面。
 
