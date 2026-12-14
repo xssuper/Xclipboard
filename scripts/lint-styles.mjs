@@ -154,7 +154,7 @@ function lintTokens(files) {
   })(tsDir);
   for (const path of tsFiles) sources.push(readFileSync(path, "utf8"));
   for (const [file, text] of files) {
-    for (const d of declarations(text)) if (d.prop.startsWith("--") && !defined.has(d.prop)) defined.set(d.prop, { file, line: d.line });
+    for (const d of declarations(text)) if (d.prop.startsWith("--") && !d.exempt && !defined.has(d.prop)) defined.set(d.prop, { file, line: d.line });
   }
   for (const raw of sources) {
     const text = raw.replace(/\/\*[\s\S]*?\*\//g, "");
