@@ -103,34 +103,6 @@ Beta builds are on [Releases](https://github.com/xssuper/Xclipboard/releases).
 
 ---
 
-## Community & Support
-
-If Xclipboard makes your life easier, consider supporting the journey.
-
-<div align="center">
-  <table style="border: none;">
-    <tr>
-      <td align="center" style="border: none;">
-        <p><strong>WeChat</strong></p>
-        <img src="docs/images/wx.jpeg" alt="WeChat" width="180" height="180" />
-      </td>
-      <td align="center" style="border: none;">
-        <p><strong>Alipay</strong></p>
-        <img src="docs/images/zfb.jpeg" alt="Alipay" width="180" height="180" />
-      </td>
-      <td align="center" style="border: none;">
-        <p><strong>QQ Group</strong></p>
-        <img src="docs/images/qq.jpeg" alt="QQ Group" width="180" height="180" />
-      </td>
-    </tr>
-  </table>
-  <br>
-  <p>Your support keeps the project active and the developer caffeinated!</p>
-  <a href="https://github.com/xssuper/Xclipboard/releases/latest"><strong>View Sponsor List</strong></a>
-</div>
-
----
-
 <div align="center">
   Built with technical precision for every efficient developer.
   <br>
