@@ -1,4 +1,4 @@
-# TieZ 客户端发布流程
+# Xclipboard 客户端发布流程
 
 `versions.json` 是客户端版本号的唯一来源，分别记录：
 
@@ -21,7 +21,14 @@
 }
 ```
 
-推荐用 GitHub Actions 构建（两个平台都会签名，macOS 还会公证）：
+推荐用 GitHub Actions 构建（两个平台都会签名，macOS 还会公证）。
+
+> [!NOTE] 本仓库是 fork，收不到 push/tag 事件，标签推送不会自动触发工作流。
+> 正式发版请用 Release Dispatcher（API 触发，fork 能收到）：
+>
+> ```bash
+> gh workflow run release-dispatch.yml -f windows_tag=v1.2.3
+> ```
 
 1. 开一个只改 `versions.json` 的 PR，CI 通过后合并到 `master`。
 2. 从 `master` 触发两个测试版工作流：
