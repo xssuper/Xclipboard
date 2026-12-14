@@ -79,11 +79,11 @@ html.theme-macos .history-item.compact {
 
 /* ---- From components/file-transfer.css ---- */
 
+/* design-ok: leftover tokens from the removed LAN chat view; kept so a
+   future merge from upstream does not resurrect them as conflicts. */
 .theme-mica .wt-chat-view,
 .theme-acrylic .wt-chat-view,
 .theme-macos .wt-chat-view {
-  /* design-ok: leftover tokens from the removed LAN chat view; kept so a
-     future merge from upstream does not resurrect them as conflicts. */
   /* Let the native glass show through exactly as it does behind the main list. */
   --im-canvas: transparent;
   --im-canvas-shade: transparent;
