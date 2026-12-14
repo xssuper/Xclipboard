@@ -217,8 +217,6 @@ export interface AppState {
   setCloudSyncEnabled: StateSetter<boolean>;
   cloudSyncAuto: boolean;
   setCloudSyncAuto: StateSetter<boolean>;
-  cloudSyncProvider: "http" | "webdav";
-  setCloudSyncProvider: StateSetter<"http" | "webdav">;
   cloudSyncServer: string;
   setCloudSyncServer: StateSetter<string>;
   cloudSyncApiKey: string;

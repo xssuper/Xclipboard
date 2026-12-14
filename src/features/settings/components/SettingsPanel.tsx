@@ -151,7 +151,6 @@ interface SettingsPanelProps {
 
     cloudSyncEnabled: boolean;
     cloudSyncAuto: boolean;
-    cloudSyncProvider: "http" | "webdav";
     cloudSyncServer: string;
     cloudSyncApiKey: string;
     cloudSyncIntervalSec: string;
@@ -217,7 +216,6 @@ interface SettingsPanelProps {
 
     setCloudSyncEnabled: (val: boolean) => void;
     setCloudSyncAuto: (val: boolean) => void;
-    setCloudSyncProvider: (val: "http" | "webdav") => void;
     setCloudSyncServer: (val: string) => void;
     setCloudSyncApiKey: (val: string) => void;
     setCloudSyncIntervalSec: (val: string) => void;

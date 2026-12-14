@@ -74,22 +74,6 @@ static CLOUD_SYNC_BACKOFF_UNTIL: AtomicI64 = AtomicI64::new(0);
 // 用于记录在本次运行中，哪些 WebDAV 目录已经确认存在，避免重复发网络请求
 static WEBDAV_KNOWN_DIRS: OnceLock<Mutex<HashSet<String>>> = OnceLock::new();
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum CloudSyncProvider {
-    #[allow(dead_code)]
-    Http,
-    WebDav,
-}
-
-impl CloudSyncProvider {
-    fn as_str(&self) -> &'static str {
-        match self {
-            Self::Http => "http",
-            Self::WebDav => "webdav",
-        }
-    }
-}
-
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CloudSyncStatus {
     pub state: String, // disabled | idle | syncing | error
@@ -154,13 +138,9 @@ impl CloudSyncContentPrefs {
 struct CloudSyncConfig {
     enabled: bool,
     auto_sync: bool,
-    provider: CloudSyncProvider,
-    base_url: String,
-    api_key: String,
     device_id: String,
     interval_secs: u64,
     snapshot_interval_secs: i64,
-    cursor: i64,
     webdav_url: String,
     webdav_username: String,
     webdav_password: String,
@@ -204,21 +184,6 @@ struct CloudSyncItem {
     /// When the tags were last edited (0: unknown / older client).
     #[serde(default)]
     pub tags_updated_at: i64,
-}
-
-#[derive(Debug, Serialize)]
-struct CloudSyncRequest {
-    device_id: String,
-    cursor: i64,
-    entries: Vec<CloudSyncItem>,
-}
-
-#[derive(Debug, Deserialize)]
-struct CloudSyncResponse {
-    #[serde(default)]
-    cursor: Option<i64>,
-    #[serde(default)]
-    entries: Vec<CloudSyncItem>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -430,10 +395,6 @@ fn get_config(app: &AppHandle) -> Option<CloudSyncConfig> {
         .map(|v| v != "false")
         .unwrap_or(true);
 
-    // HTTP provider is intentionally disabled for now.
-    // TODO: Restore provider switching after a real HTTP sync service is available.
-    let provider = CloudSyncProvider::WebDav;
-
     let base_url = db_state
         .settings_repo
         .get("cloud_sync_server")
@@ -449,14 +410,6 @@ fn get_config(app: &AppHandle) -> Option<CloudSyncConfig> {
         .ok()
         .flatten()
         .unwrap_or_default();
-
-    let cursor = db_state
-        .settings_repo
-        .get("cloud_sync_cursor")
-        .ok()
-        .flatten()
-        .and_then(|v| v.parse::<i64>().ok())
-        .unwrap_or(0);
 
     let interval_secs = parse_interval_secs(
         db_state
@@ -538,13 +491,9 @@ fn get_config(app: &AppHandle) -> Option<CloudSyncConfig> {
     Some(CloudSyncConfig {
         enabled,
         auto_sync,
-        provider,
-        base_url: base_url.clone(),
-        api_key: api_key.clone(),
         device_id,
         interval_secs,
         snapshot_interval_secs,
-        cursor,
         webdav_url: if webdav_url.is_empty() {
             base_url.clone()
         } else {
@@ -602,7 +551,6 @@ fn is_setting_sync_eligible(key: &str) -> bool {
             | "cloud_sync_webdav_op_cursor_map"
             | "cloud_sync_webdav_blob_cache"
             | "cloud_sync_webdav_last_snapshot_push_at"
-            | "cloud_sync_webdav_last_snapshot_pull_at"
             | "cloud_sync_webdav_last_head_rebuild_at"
             | "cloud_sync_settings_applied_at"
             // Bound to this machine: local paths/ports.
@@ -867,9 +815,9 @@ fn normalize_item_for_sync(mut item: CloudSyncItem) -> Option<CloudSyncItem> {
         return Some(item);
     }
 
-    // Images stay file paths until they are uploaded (as blobs, one at a
-    // time) or sent inline (HTTP provider, see inline_local_images). Turning
-    // every image into base64 here held the whole image history in memory.
+    // Images stay file paths until they are uploaded as blobs, one at a
+    // time. Turning every image into base64 here held the whole image
+    // history in memory.
     if item.content_type == "image" && !item.content.starts_with("data:image/") {
         let size = std::fs::metadata(&item.content).ok().filter(|m| m.is_file())?.len();
         if size == 0 || size > MAX_SYNC_IMAGE_BYTES as u64 {
@@ -1576,19 +1524,6 @@ fn collect_local_syncable_items(
     Ok(items)
 }
 
-fn collect_local_changes(
-    app: &AppHandle,
-    cursor: i64,
-    prefs: &CloudSyncContentPrefs,
-) -> AppResult<Vec<CloudSyncItem>> {
-    let entries = fetch_syncable_entries(app, Some(cursor))?;
-    let mut items = entries_to_sync_items(entries, prefs, &load_tag_edit_times(app, None)?);
-    let mut tombstones = collect_local_tombstones(app, prefs, Some(cursor))?;
-    items.append(&mut tombstones);
-    items.sort_by_key(|e| e.timestamp);
-    Ok(items)
-}
-
 fn map_tombstone_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<CloudSyncItem> {
     Ok(CloudSyncItem {
         content_type: row.get(0)?,
@@ -2138,17 +2073,11 @@ fn apply_remote_changes(
 }
 
 fn cloud_sync_target_ready(cfg: &CloudSyncConfig) -> bool {
-    match cfg.provider {
-        CloudSyncProvider::Http => !cfg.base_url.trim().is_empty(),
-        CloudSyncProvider::WebDav => !cfg.webdav_url.trim().is_empty(),
-    }
+    !cfg.webdav_url.trim().is_empty()
 }
 
-fn cloud_sync_target_not_ready_message(cfg: &CloudSyncConfig) -> String {
-    match cfg.provider {
-        CloudSyncProvider::Http => "cloud_sync_server is empty".to_string(),
-        CloudSyncProvider::WebDav => "cloud_sync_webdav_url is empty".to_string(),
-    }
+fn cloud_sync_target_not_ready_message(_cfg: &CloudSyncConfig) -> String {
+    "cloud_sync_webdav_url is empty".to_string()
 }
 
 fn build_http_client() -> AppResult<Client> {
@@ -3248,60 +3177,6 @@ async fn fetch_webdav_settings_snapshot(
     .await
 }
 
-async fn pull_remote_settings_snapshot(
-    app: &AppHandle,
-    client: &Client,
-    cfg: &CloudSyncConfig,
-    settings_path: &str,
-) -> AppResult<usize> {
-    let db_state = app
-        .try_state::<DbState>()
-        .ok_or_else(|| AppError::Internal("DB state unavailable".to_string()))?;
-    let last_applied_ts = db_state
-        .settings_repo
-        .get("cloud_sync_settings_applied_at")
-        .ok()
-        .flatten()
-        .and_then(|v| v.parse::<i64>().ok())
-        .unwrap_or(0);
-
-    let ids = list_webdav_snapshot_ids(client, cfg, settings_path).await?;
-    let mut latest: Option<WebDavSettingsSnapshot> = None;
-    for device_id in ids.into_iter().take(MAX_REMOTE_SNAPSHOTS) {
-        if crate::app::system::same_anon_id(&device_id, &cfg.device_id) {
-            continue;
-        }
-        if let Some(snapshot) =
-            fetch_webdav_settings_snapshot(client, cfg, settings_path, &device_id).await?
-        {
-            let replace = latest
-                .as_ref()
-                .map(|cur| snapshot.updated_at > cur.updated_at)
-                .unwrap_or(true);
-            if replace {
-                latest = Some(snapshot);
-            }
-        }
-    }
-
-    let Some(snapshot) = latest else {
-        return Ok(0);
-    };
-    if snapshot.updated_at <= last_applied_ts {
-        return Ok(0);
-    }
-
-    let changed = apply_synced_settings(app, &snapshot.settings)?;
-    db_state
-        .settings_repo
-        .set(
-            "cloud_sync_settings_applied_at",
-            &snapshot.updated_at.to_string(),
-        )
-        .map_err(AppError::from)?;
-    Ok(changed)
-}
-
 fn should_rebuild_webdav_head(app: &AppHandle, now: i64) -> bool {
     let last = get_setting_i64(app, CLOUD_SYNC_WEBDAV_LAST_HEAD_REBUILD_AT_KEY, 0);
     should_run_periodic_snapshot(last, now, WEBDAV_HEAD_REBUILD_INTERVAL_SECS)
@@ -3801,87 +3676,6 @@ fn should_push_webdav_snapshot(
         && now.saturating_sub(last) >= SNAPSHOT_PUSH_MIN_INTERVAL_SECS.saturating_mul(1000)
 }
 
-/// The HTTP provider takes images inline; WebDAV uploads them as blobs.
-fn inline_local_images(items: Vec<CloudSyncItem>) -> Vec<CloudSyncItem> {
-    items
-        .into_iter()
-        .filter_map(|mut item| {
-            if is_local_image_path(&item) {
-                item.content = to_data_url_from_path(&item.content)?;
-            }
-            Some(item)
-        })
-        .collect()
-}
-
-async fn sync_once_http(app: &AppHandle, cfg: &CloudSyncConfig) -> AppResult<CloudSyncStatus> {
-    let local_items = blocking(|| {
-        collect_local_changes(app, cfg.cursor, &cfg.content_prefs).map(inline_local_images)
-    })?;
-    let endpoint = format!(
-        "{}/api/v1/clipboard/sync",
-        cfg.base_url.trim_end_matches('/')
-    );
-    // Only the newest timestamp is needed afterwards; moving the entries into
-    // the request avoids a second copy of every inlined image.
-    let local_max = local_items.iter().map(|x| x.timestamp).max().unwrap_or(cfg.cursor);
-    let uploaded_items = local_items.len();
-    let request = CloudSyncRequest {
-        device_id: cfg.device_id.clone(),
-        cursor: cfg.cursor,
-        entries: local_items,
-    };
-
-    let client = build_http_client()?;
-    let mut http_req = client.post(&endpoint).json(&request);
-    drop(request);
-    if !cfg.api_key.trim().is_empty() {
-        http_req = http_req.bearer_auth(cfg.api_key.trim());
-    }
-
-    let resp = http_req
-        .send()
-        .await
-        .map_err(|e| AppError::Network(e.to_string()))?;
-    if !resp.status().is_success() {
-        return Err(http_failure_error(resp, "sync endpoint failed", &endpoint).await);
-    }
-
-    let body = resp
-        .json::<CloudSyncResponse>()
-        .await
-        .map_err(|e| invalid_sync_response("parse sync endpoint response failed", &e))?;
-
-    let received = blocking(|| apply_remote_changes(app, &body.entries, &cfg.content_prefs))?;
-    if received > 0 {
-        let _ = app.emit("clipboard-changed", ());
-    }
-    let remote_max = body
-        .entries
-        .iter()
-        .map(|x| x.timestamp)
-        .max()
-        .unwrap_or(cfg.cursor);
-    let next_cursor = body
-        .cursor
-        .unwrap_or(cfg.cursor)
-        .max(local_max)
-        .max(remote_max);
-
-    set_setting_i64(app, "cloud_sync_cursor", next_cursor)?;
-
-    let now = now_ms();
-    CLOUD_SYNC_LAST_SYNC_AT.store(now, Ordering::Relaxed);
-    Ok(CloudSyncStatus {
-        state: "idle".to_string(),
-        running: true,
-        last_sync_at: Some(now),
-        last_error: None,
-        uploaded_items,
-        received_items: received,
-    })
-}
-
 async fn sync_once_webdav(
     app: &AppHandle,
     cfg: &CloudSyncConfig,
@@ -4170,10 +3964,7 @@ async fn sync_once(
         },
     );
 
-    let result = match cfg.provider {
-        CloudSyncProvider::Http => sync_once_http(app, cfg).await,
-        CloudSyncProvider::WebDav => sync_once_webdav(app, cfg, force_snapshot).await,
-    };
+    let result = sync_once_webdav(app, cfg, force_snapshot).await;
 
     match result {
         Ok(status) => {
@@ -4192,7 +3983,7 @@ async fn sync_once(
                     state: "error".to_string(),
                     running: true,
                     last_sync_at: None,
-                    last_error: Some(format!("[{}] {}", cfg.provider.as_str(), err)),
+                    last_error: Some(format!("[webdav] {}", err)),
                     uploaded_items: 0,
                     received_items: 0,
                 },
@@ -4778,13 +4569,9 @@ mod tests {
         let cfg = CloudSyncConfig {
             enabled: true,
             auto_sync: true,
-            provider: CloudSyncProvider::WebDav,
-            base_url: String::new(),
-            api_key: String::new(),
             device_id: "test-device".to_string(),
             interval_secs: 120,
             snapshot_interval_secs: 0,
-            cursor: 0,
             webdav_url: format!("http://{addr}"),
             webdav_username: String::new(),
             webdav_password: String::new(),

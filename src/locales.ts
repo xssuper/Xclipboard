@@ -272,7 +272,7 @@ export const translations = {
         error: "错误",
 
         // Settings - MQTT
-        mqtt_tutorial_hint: "不知道怎么填？查看教程。",
+        cloud_sync_tutorial_hint: "不知道怎么填？查看教程。",
         view_tutorial: "查看教程",
         detail_more_files: "还有 {count} 个文件",
         e2e_section: "加密",
@@ -1112,7 +1112,7 @@ export const translations = {
         error: "Error",
 
         // Settings - MQTT
-        mqtt_tutorial_hint: "Need help?",
+        cloud_sync_tutorial_hint: "Need help?",
         view_tutorial: "View Tutorial",
         detail_more_files: "{count} more files",
         e2e_section: "Encryption",
@@ -1937,7 +1937,7 @@ export const translations = {
         error: "錯誤",
 
         // Settings - MQTT
-        mqtt_tutorial_hint: "不知道怎麼填？查看教程。",
+        cloud_sync_tutorial_hint: "不知道怎麼填？查看教程。",
         view_tutorial: "查看教程",
         detail_more_files: "還有 {count} 個檔案",
         e2e_section: "加密",

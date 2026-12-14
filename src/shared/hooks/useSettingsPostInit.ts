@@ -95,7 +95,6 @@ interface UseSettingsPostInitOptions {
   setLightModeIdleMinutes: (val: number) => void;
   setCloudSyncEnabled: (val: boolean) => void;
   setCloudSyncAuto: (val: boolean) => void;
-  setCloudSyncProvider: (val: "http" | "webdav") => void;
   setCloudSyncServer: (val: string) => void;
   setCloudSyncApiKey: (val: string) => void;
   setCloudSyncIntervalSec: (val: string) => void;
@@ -170,7 +169,6 @@ export const useSettingsPostInit = ({
   setLightModeIdleMinutes,
   setCloudSyncEnabled,
   setCloudSyncAuto,
-  setCloudSyncProvider,
   setCloudSyncServer,
   setCloudSyncApiKey,
   setCloudSyncIntervalSec,
@@ -347,7 +345,6 @@ export const useSettingsPostInit = ({
 
     setCloudSyncEnabled(settings["cloud_sync_enabled"] === "true");
     setCloudSyncAuto(settings["cloud_sync_auto"] !== "false");
-    setCloudSyncProvider(settings["cloud_sync_provider"] === "http" ? "http" : "webdav");
     setCloudSyncServer(settings["cloud_sync_server"] || "");
     setCloudSyncApiKey(settings["cloud_sync_api_key"] || "");
     setCloudSyncIntervalSec(settings["cloud_sync_interval_sec"] || "120");
@@ -442,7 +439,6 @@ export const useSettingsPostInit = ({
     setLightModeIdleMinutes,
     setCloudSyncEnabled,
     setCloudSyncAuto,
-    setCloudSyncProvider,
     setCloudSyncServer,
     setCloudSyncApiKey,
     setCloudSyncIntervalSec,

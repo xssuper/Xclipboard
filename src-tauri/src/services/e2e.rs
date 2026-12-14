@@ -1,26 +1,20 @@
-//! Optional end-to-end encryption for MQTT messages and WebDAV sync files.
+//! Optional end-to-end encryption for WebDAV sync files.
 //! The format is specified in docs/E2E-ENCRYPTION.md and shared with the
 //! mobile app (tiez-mobile/src/lib/e2e.ts); keep the two in step.
 
 use crate::infrastructure::encryption::{aes_gcm_open, aes_gcm_seal, fill_random};
 use base64::Engine;
 use sha2::{Digest, Sha256};
-use std::collections::VecDeque;
-use std::sync::Mutex;
 
 /// Setting that holds the shared key (encrypted at rest, never synced).
 pub const E2E_KEY_SETTING: &str = "e2e_key";
 
 const MAGIC: &[u8; 4] = b"TZE1";
-const MQTT_PREFIX: &str = "tze1:";
 const NONCE_LEN: usize = 12;
 const TAG_LEN: usize = 16;
-/// MQTT messages further than this from our clock are treated as replays.
-const MQTT_MAX_SKEW_MS: i64 = 10 * 60 * 1000;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Kind {
-    Mqtt,
     Snapshot,
     Ops,
     Settings,
@@ -30,7 +24,6 @@ pub enum Kind {
 impl Kind {
     fn aad(self) -> &'static [u8] {
         match self {
-            Kind::Mqtt => b"tiez-e2e-v1/mqtt",
             Kind::Snapshot => b"tiez-e2e-v1/snapshot",
             Kind::Ops => b"tiez-e2e-v1/ops",
             Kind::Settings => b"tiez-e2e-v1/settings",
@@ -42,7 +35,6 @@ impl Kind {
 /// Purpose keys derived from the shared key.
 #[derive(Clone)]
 pub struct E2eKeys {
-    mqtt: [u8; 32],
     webdav: [u8; 32],
     blob_name: [u8; 32],
     fingerprint: String,
@@ -60,7 +52,6 @@ impl E2eKeys {
         let digest = Sha256::digest(master);
         let hex = format!("{:02X}{:02X}{:02X}{:02X}", digest[0], digest[1], digest[2], digest[3]);
         Self {
-            mqtt: hmac_sha256(master, b"tiez-e2e-v1 mqtt"),
             webdav: hmac_sha256(master, b"tiez-e2e-v1 webdav"),
             blob_name: hmac_sha256(master, b"tiez-e2e-v1 blob-name"),
             fingerprint: format!("{}-{}", &hex[..4], &hex[4..]),
@@ -81,8 +72,8 @@ impl E2eKeys {
         &self.fingerprint
     }
 
-    fn key_for(&self, kind: Kind) -> &[u8; 32] {
-        if kind == Kind::Mqtt { &self.mqtt } else { &self.webdav }
+    fn key_for(&self, _kind: Kind) -> &[u8; 32] {
+        &self.webdav
     }
 
     pub fn seal(&self, kind: Kind, plaintext: &[u8]) -> Vec<u8> {
@@ -119,49 +110,10 @@ impl E2eKeys {
             .collect()
     }
 
-    pub fn seal_mqtt_text(&self, json: &str) -> String {
-        let sealed = self.seal(Kind::Mqtt, json.as_bytes());
-        format!("{}{}", MQTT_PREFIX, base64::engine::general_purpose::STANDARD.encode(sealed))
-    }
-
-    /// Decrypt an MQTT payload and check it is fresh and not seen before.
-    /// Returns the inner JSON text.
-    pub fn open_mqtt_text(&self, payload: &str, now_ms: i64) -> Result<String, MqttRejection> {
-        let encoded = payload.trim().strip_prefix(MQTT_PREFIX).ok_or(MqttRejection::NotEncrypted)?;
-        let sealed = base64::engine::general_purpose::STANDARD
-            .decode(encoded)
-            .map_err(|_| MqttRejection::Undecryptable)?;
-        let plain = self.open(Kind::Mqtt, &sealed).ok_or(MqttRejection::Undecryptable)?;
-        let text = String::from_utf8(plain).map_err(|_| MqttRejection::Undecryptable)?;
-        let value: serde_json::Value = serde_json::from_str(&text).map_err(|_| MqttRejection::Undecryptable)?;
-        let timestamp = value["timestamp"].as_i64().unwrap_or(0);
-        if (now_ms - timestamp).abs() > MQTT_MAX_SKEW_MS {
-            return Err(MqttRejection::Stale);
-        }
-        let id = value["id"].as_str().unwrap_or_default();
-        if id.is_empty() || !remember_mqtt_id(id) {
-            return Err(MqttRejection::Replayed);
-        }
-        Ok(text)
-    }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum MqttRejection {
-    /// Plaintext while a key is set.
-    NotEncrypted,
-    /// Sealed with another key, or damaged.
-    Undecryptable,
-    Stale,
-    Replayed,
 }
 
 pub fn is_sealed(data: &[u8]) -> bool {
     data.starts_with(MAGIC)
-}
-
-pub fn is_sealed_mqtt_text(payload: &str) -> bool {
-    payload.trim_start().starts_with(MQTT_PREFIX)
 }
 
 /// The configured keys, or None when end-to-end encryption is off.
@@ -192,20 +144,6 @@ pub fn generate_key() -> String {
     let mut master = [0u8; 32];
     fill_random(&mut master).expect("system random source");
     base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(master)
-}
-
-/// Ids of recently accepted MQTT messages (replay protection).
-fn remember_mqtt_id(id: &str) -> bool {
-    static SEEN: Mutex<VecDeque<String>> = Mutex::new(VecDeque::new());
-    let mut seen = SEEN.lock().unwrap_or_else(|p| p.into_inner());
-    if seen.iter().any(|known| known == id) {
-        return false;
-    }
-    if seen.len() >= 512 {
-        seen.pop_front();
-    }
-    seen.push_back(id.to_string());
-    true
 }
 
 fn hmac_sha256(key: &[u8], message: &[u8]) -> [u8; 32] {
@@ -262,18 +200,6 @@ mod tests {
         *tampered.last_mut().unwrap() ^= 1;
         assert!(keys.open(Kind::Ops, &tampered).is_none());
         assert!(keys.open(Kind::Ops, b"{\"plain\":true}").is_none());
-    }
-
-    #[test]
-    fn mqtt_messages_are_fresh_once() {
-        let keys = E2eKeys::parse(&generate_key()).unwrap();
-        let now = 1_760_000_000_000;
-        let text = keys.seal_mqtt_text(&format!(r#"{{"msg":"hi","timestamp":{now},"id":"a1"}}"#));
-        assert!(keys.open_mqtt_text(&text, now + 1_000).unwrap().contains("\"hi\""));
-        assert_eq!(keys.open_mqtt_text(&text, now + 1_000), Err(MqttRejection::Replayed));
-        let old = keys.seal_mqtt_text(&format!(r#"{{"msg":"hi","timestamp":{now},"id":"a2"}}"#));
-        assert_eq!(keys.open_mqtt_text(&old, now + MQTT_MAX_SKEW_MS + 1), Err(MqttRejection::Stale));
-        assert_eq!(keys.open_mqtt_text(r#"{"msg":"plain"}"#, now), Err(MqttRejection::NotEncrypted));
     }
 
     #[test]

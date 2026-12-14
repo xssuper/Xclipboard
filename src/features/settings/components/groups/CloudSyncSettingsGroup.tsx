@@ -136,7 +136,7 @@ const CloudSyncSettingsGroup = ({
             {!collapsed && (
                 <div className="group-content">
                     <div className="settings-notice settings-notice--action">
-                        <span>{t("mqtt_tutorial_hint")}</span>
+                        <span>{t("cloud_sync_tutorial_hint")}</span>
                         <button
                             type="button"
                             className="settings-action-button settings-action-button--small"

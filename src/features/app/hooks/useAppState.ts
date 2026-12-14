@@ -121,7 +121,6 @@ export const useAppState = (): AppState => {
   const [currentOffset, setCurrentOffset] = useState(0);
   const [cloudSyncEnabled, setCloudSyncEnabled] = useState(false);
   const [cloudSyncAuto, setCloudSyncAuto] = useState(true);
-  const [cloudSyncProvider, setCloudSyncProvider] = useState<"http" | "webdav">("webdav");
   const [cloudSyncServer, setCloudSyncServer] = useState("");
   const [cloudSyncApiKey, setCloudSyncApiKey] = useState("");
   const [cloudSyncIntervalSec, setCloudSyncIntervalSec] = useState("120");
@@ -330,8 +329,6 @@ export const useAppState = (): AppState => {
     setCloudSyncEnabled,
     cloudSyncAuto,
     setCloudSyncAuto,
-    cloudSyncProvider,
-    setCloudSyncProvider,
     cloudSyncServer,
     setCloudSyncServer,
     cloudSyncApiKey,
