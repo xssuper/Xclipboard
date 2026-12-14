@@ -1,0 +1,53 @@
+# The fork receives no push/tag events at all (probed with throwaway
+# branches and tags since 2026-12-12), so tag-triggered release workflows
+# never fire. This workflow works around that: `gh workflow run` is an API
+# call, and API events DO reach the fork.
+#
+# Release flow on this fork:
+#   git tag v1.2.3 && git push origin v1.2.3
+#   gh workflow run release-windows.yml -f git_ref=v1.2.3   (Windows stable)
+#   gh workflow run release.yml                             (macOS stable, build from default branch)
+#   gh workflow run release-beta-windows.yml -f git_ref=... (beta, unchanged)
+name: "Release Dispatcher"
+
+on:
+  workflow_dispatch:
+    inputs:
+      windows_tag:
+        description: "Stable Windows tag to build (v*), e.g. v1.2.3"
+        required: true
+        default: master
+      macos_ref:
+        description: "Git ref for the macOS stable build (tag or branch)"
+        required: true
+        default: master
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch Release Windows (stable)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run release-windows.yml --ref "$GITHUB_REF_NAME" -f git_ref="${{ inputs.windows_tag }}"
+
+      - name: Dispatch Release macOS (stable)
+        if: ${{ inputs.macos_ref != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run release.yml --ref "$GITHUB_REF_NAME"
+
+      - name: Summary
+        run: |
+          {
+            echo "### Release dispatched"
+            echo ""
+            echo "- Windows stable → release-windows.yml (git_ref=\`${{ inputs.windows_tag }}\`)"
+            if [ "${{ inputs.macos_ref }}" != "" ]; then
+              echo "- macOS stable → release.yml"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
