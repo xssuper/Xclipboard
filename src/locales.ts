@@ -831,6 +831,7 @@ export const translations = {
         emoji_group_symbols: "符号",
 
         privacy_kind_secret_hint: "包括 Token 等访问凭证。",
+        capture_files: "捕获文件",
         capture_files_hint: "记录复制过的文件。",
     },
     en: {
@@ -1662,6 +1663,7 @@ export const translations = {
         emoji_group_objects: "Objects",
         emoji_group_symbols: "Symbols",
 
+        capture_files: "Capture Files",
         capture_files_hint: "Record copied files.",
         privacy_kind_secret_hint: "Includes tokens and other access credentials.",
     },
@@ -2493,6 +2495,7 @@ export const translations = {
         emoji_group_symbols: "符號",
 
         privacy_kind_secret_hint: "包括 Token 等訪問憑證。",
+        capture_files: "捕獲檔案",
         capture_files_hint: "記錄複製過的檔案。",
     }
 };
